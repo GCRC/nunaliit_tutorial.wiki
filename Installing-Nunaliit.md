@@ -2,12 +2,12 @@
 <p>Nunaliit is an open source web mapping framework, designed for a Linux operating system (OS) and uses a number of open source software packages. However, this tutorial recognizes that most users are coming from a Windows OS background, and are not accustom to working with Linux.</p>
 <p>This tutorial instructs how to install Nunaliit using a virtual machine, which is available to deploy in most OS environments, including; Windows, Mac OS or various Linux distributions. Using a virtual machine allows users to try Nunaliit without forcing them to completely abandon their OS of choice, creating a Linux partition, or needing to invest in a server to see Nunaliit’s potential as a free web mapping framework.</p>
 <p>If you’re currently a Linux user and have Ubuntu installed on your desktop or server environment, you can skip <strong>steps 1</strong> and <strong>2</strong> and start on <strong>step 3</strong>. Note: Nunaliit officially supports being run on Ubuntu, but can also work on other distributions.</p>
+
 <h2>Step 1 - Download Linux distribution: </h2>
 <p>Before you can install a new Linux OS as a virtual machine, you will need to download a copy of the OS. For this exercise we will download the popular distribution Ubuntu, which can be downloaded from <a href="http://www.ubuntu.com/download">http://www.ubuntu.com/download</a>. Note: If you're familiar with Linux, you may want to download the server version of Ubuntu instead of the desktop version, if you have no need for a graphical user interface for your virtual machine.</p>
 <p>When downloading the distribution, make sure it’s in an iso file format, and is supported by your hardware (note: if the 64 bit OS is not possible in VirtualBox, then you will likely need to use the 32 bit version of Ubuntu).</p>
 
 <h2>Step 2 - Creating a virtual machine with VirtualBox:</h2>
-
 With a copy of Ubuntu downloaded, you will now create a virtual machine using the popular open source software VirtualBox.
 
 <h3>Step 2.1 - Download VirtualBox:</h3>
@@ -15,7 +15,7 @@ With a copy of Ubuntu downloaded, you will now create a virtual machine using th
 
 <h3>Step 2.2 - Create a new virtual machine:</h3>
 <p>Once successfully installed, run VirtualBox and click the <strong>New</strong> button.</p>
-
+![VirtualBox Main Window – Create a new virtual machine (screenshow)](https://github.com/boikle/nunaliit_tutorial/blob/master/media/virtualboxscreenshot.png)
 
 <h3>Step 2.3 - Create a new virtual machine:</h3>
 <p>Provide the name of the OS and select the correct type and version. In our case it will be;</p>
