@@ -15,6 +15,7 @@ With a copy of Ubuntu downloaded, you will now create a virtual machine using th
 
 <h3>Step 2.2 - Create a new virtual machine:</h3>
 <p>Once successfully installed, run VirtualBox and click the <strong>New</strong> button.</p>
+![](./blob/master/media/virtualboxscreenshot.png)
 ![VirtualBox Main Window – Create a new virtual machine (screenshow)](https://github.com/boikle/nunaliit_tutorial/blob/master/media/virtualboxscreenshot.png)
 
 <h3>Step 2.3 - Create a new virtual machine:</h3>
