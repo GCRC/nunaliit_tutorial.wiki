@@ -354,3 +354,47 @@ Following the update of the atlas, you should now be able to use these schemas i
 <b>Customizing your schema:</b>
 
 Using the add-schema and update-schema tools allows for quick creation and updating of schema documents in Nunaliit. However, you are not limited to the use of these tools. You can edit the files in the schema directory, allowing an atlas builder to customize your schema’s design. Note: If you decided to customize a schema, you will likely want to delete your definition.json file from the schema directory to prevent your custom changes being overwritten accidentally with the nunaliit update-schema --all.
+
+___
+
+<h1 id="create_a_module">Create a module</h1>
+
+Modules provide a means to organize the atlas into related content. They can contain a variety of data, and be presented in numerous formats including the use of dynamic maps, canvases, or if you prefer a simple html page containing traditional content like text and media.
+
+The easiest method to create a new module, is to simply copy an existing module and update the id file. The following tutorial will provide instructions on how to accomplish this task.
+
+<strong>Basic Structure of a Module:</strong>
+module.demo/<br/>
+├── _id.txt<br/>
+├── nunaliit_module<br/>
+│ ├── display.json<br/>
+│ ├── edit.json<br/>
+│ ├── help.json<br/>
+│ ├── introduction<br/>
+│ │ ├── content<br/>
+│ │ │ ├── en.html<br/>
+│ │ │ ├── fr.html<br/>
+│ │ │ └── nunaliit_type.txt<br/>
+│ │ └── type.txt<br/>
+│ ├── map.json<br/>
+│ └── title.json<br/>
+└── nunaliit_schema.txt<br/>
+
+<strong>Copying an existing module:</strong>
+
+Within the docs directory of your atlas, first locate an existing module which you can copy.  Note: If you’ve just created an atlas, a template for a module called module.demo should be available for copying.
+
+To copy an existing module via the terminal, type the following command (Note: the Unix copy command ‘cp’ requires you to add the ‘-r’ recursive option in order to copy the directory and its contents):
+
+```cp -r <the name of the original module directory> <the name of the new module directory>```
+
+e.g. ```cp -r module.demo module.testatlas_map```
+
+
+Note: If you’re working in a GUI, you can alternatively copy the directory and paste it with a new name in the docs directory, as you would copy any directory on your OS.
+
+<strong>Updating the ID of the new module:</strong>
+
+Following the copying of the module, you should now have two modules with different directory names. However you still need to update the id of the new module, so that its different from the original module it was copied from.
+
+Using a text editor, update the _id.txt file (located within the new module directory) with the new module id. The file will consist of a single line of text containing the id of the module. Using the example above the _id.txt file will contain the text ‘module.demo’ and will need to be updated to something else, such as ‘module.testatlas_map’.
