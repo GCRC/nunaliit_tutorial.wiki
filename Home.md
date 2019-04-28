@@ -181,50 +181,50 @@ ___
 This overview provides details on the structure of a Nunaliit atlas, with a focus on the files which are most relevant to a new user. For additional information on the atlas directory structure, please consult the <a href="https://github.com/GCRC/nunaliit/wiki/Atlas-Builder-Documentation#directory_structure" target="_blank">nunaliit atlas builder wiki page.</a>
 
 <b>Tree view of basic atlas:</b>
-atlas/
-├── config
-│ ├── install.properties
-│ ├── mail.properties
-│ ├── multimedia.properties
-│ ├── nunaliit_manifest.json
-│ ├── nunaliit.properties
-│ ├── sensitive.properties
-│ └── upload.properties
-├── docs
-│ ├── approved
-│ ├── help.browsers
-│ ├── help.demo
-│ ├── module.demo
-│ ├── navigation.demo
-│ ├── org.nunaliit.email_template.daily_vetter
-│ ├── org.nunaliit.email_template.form_email
-│ ├── org.nunaliit.email_template.password_recovery
-│ ├── org.nunaliit.email_template.password_reminder
-│ ├── org.nunaliit.email_template.submission_approval
-│ ├── org.nunaliit.email_template.submission_rejection
-│ ├── org.nunaliit.email_template.upload
-│ ├── org.nunaliit.email_template.user_creation
-│ ├── org.nunaliit.user_agreement
-│ ├── public
-│ ├── schema.demo_comment
-│ ├── schema.demo_doc
-│ ├── schema.demo_media
-├── extra
-│ └── nunaliit.sh
-├── dump
-│ └── dump_2016-11-25_14:55:07
-├── htdocs
-│ ├── css
-│ ├── favicon.ico
-│ ├── index.html
-│ ├── js
-│ ├── nunaliit_custom.js
-│ └── nunaliit_lang.en.js
-├── logs
-│ └── nunaliit.2016-11-25
-├── media
-└── site
-└── views
+atlas/<br/>
+├── config<br/>
+│ ├── install.properties<br/>
+│ ├── mail.properties<br/>
+│ ├── multimedia.properties<br/>
+│ ├── nunaliit_manifest.json<br/>
+│ ├── nunaliit.properties<br/>
+│ ├── sensitive.properties<br/>
+│ └── upload.properties<br/>
+├── docs<br/>
+│ ├── approved<br/>
+│ ├── help.browsers<br/>
+│ ├── help.demo<br/>
+│ ├── module.demo<br/>
+│ ├── navigation.demo<br/>
+│ ├── org.nunaliit.email_template.daily_vetter<br/>
+│ ├── org.nunaliit.email_template.form_email<br/>
+│ ├── org.nunaliit.email_template.password_recovery<br/>
+│ ├── org.nunaliit.email_template.password_reminder<br/>
+│ ├── org.nunaliit.email_template.submission_approval<br/>
+│ ├── org.nunaliit.email_template.submission_rejection<br/>
+│ ├── org.nunaliit.email_template.upload<br/>
+│ ├── org.nunaliit.email_template.user_creation<br/>
+│ ├── org.nunaliit.user_agreement<br/>
+│ ├── public<br/>
+│ ├── schema.demo_comment<br/>
+│ ├── schema.demo_doc<br/>
+│ ├── schema.demo_media<br/>
+├── extra<br/>
+│ └── nunaliit.sh<br/>
+├── dump<br/>
+│ └── dump_2016-11-25_14:55:07<br/>
+├── htdocs<br/>
+│ ├── css<br/>
+│ ├── favicon.ico<br/>
+│ ├── index.html<br/>
+│ ├── js<br/>
+│ ├── nunaliit_custom.js<br/>
+│ └── nunaliit_lang.en.js<br/>
+├── logs<br/>
+│ └── nunaliit.2016-11-25<br/>
+├── media<br/>
+└── site<br/>
+└── views<br/>
 
 As seen in the tree view above, every Nunaliit atlas contains a number of sub-directories which each relate to specific aspects of an atlas. For the purpose of simplicity, this overview will focus on the two directories which new atlas builders spend most of their time in; the docs and htdocs directories. The config, extra, dump, logs, media and site sub-directories will be ignored for the time being but future lessons will provide greater details on these excluded directories.
 
