@@ -1,4 +1,4 @@
-<h1>Install Nunaliit on a Virtual Machine</h1>
+<h1 id="install_nunaliit_on_a_vm">Install Nunaliit on a Virtual Machine</h1>
 <p>Nunaliit is an open source web mapping framework, designed for a Linux operating system (OS) and uses a number of open source software packages. However, this tutorial recognizes that most users are coming from a Windows OS background, and are not accustom to working with Linux.</p>
 <p>This tutorial instructs how to install Nunaliit using a virtual machine, which is available to deploy in most OS environments, including; Windows, Mac OS or various Linux distributions. Using a virtual machine allows users to try Nunaliit without forcing them to completely abandon their OS of choice, creating a Linux partition, or needing to invest in a server to see Nunaliit’s potential as a free web mapping framework.</p>
 <p>If you’re currently a Linux user and have Ubuntu installed on your desktop or server environment, you can skip <strong>steps 1</strong> and <strong>2</strong> and start on <strong>step 3</strong>. Note: Nunaliit officially supports being run on Ubuntu, but can also work on other distributions.</p>
@@ -177,7 +177,7 @@ With a copy of Ubuntu downloaded, you will now create a virtual machine using th
 
 ___
 
-<h1>Create a Schema</h1>
+<h1 id="create_a_schema">Create a Schema</h1>
 <b>What is a schema?: </b>
 
 A schema provides guidelines for Nunaliit in the creation, editing and viewing of documents. They allow atlas builders a means to define what data to collect and how it should be viewed by the user. However, it’s important to note that how a schema is defined shouldn’t be viewed as hard set rules, but rather suggestions of the type of content expected in a document.
