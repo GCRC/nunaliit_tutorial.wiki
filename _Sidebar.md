@@ -1,4 +1,10 @@
-<a href="#install_nunaliit_on_a_vm">Install Nunaliit on a VM</a><br/>
-<a href="#atlas_directory_structure">Nunaliit Atlas Directory Structure</a><br/>
-<a href="#create_a_schema">Create a Schema</a><br/>
-<a href="#create_a_module">Create a Module</a><br/>
+<ul>
+<li><a href="#install_nunaliit_on_a_vm">Install Nunaliit on a VM</a><br/></li>
+<li><a href="#atlas_directory_structure">Atlas Directory Structure</a><br/></li>
+<li><a href="#schemas">Schemas</a><br/><ul>
+<li><a href="#create_a_schema">Create a Schema</a><br/></li>
+</ul></li>
+<li><a href="#create_a_module">Create a Module</a><br/><ul>
+<li><a href="#create_a_module">Create a Module</a><br/></li>
+</ul></li>
+</ul>
