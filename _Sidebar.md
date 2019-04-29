@@ -9,4 +9,8 @@
 <li><a href="#update_module_title">Update Module Title</a><br/></li>
 <li><a href="#update_default_module">Update Default Atlas Module</a><br/></li>
 </ul></li>
+<li><a href="navigation_bar">Navigation Bar</a><br/><ul>
+<li><a href="create_navigation_bar">Create Navigation Bar</a></li>
+<li><a href="update_atlas_title">Update Atlas Title</a></li>
+</ul></li>
 </ul>
