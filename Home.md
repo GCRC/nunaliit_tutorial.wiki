@@ -516,3 +516,24 @@ Note: If you’re working in a GUI, you can alternatively copy the directory and
 Following the copying of the module, you should now have two modules with different directory names. However you still need to update the id of the new module, so that its different from the original module it was copied from.
 
 Using a text editor, update the _id.txt file (located within the new module directory) with the new module id. The file will consist of a single line of text containing the id of the module. Using the example above the _id.txt file will contain the text ‘module.demo’ and will need to be updated to something else, such as ‘module.testatlas_map’.
+
+___
+
+<h2 id="update_default_module">Update Default Module</h2>
+
+When accessing your atlas from the root domain (e.g. http://127.0.0.1:8080) it should load a default module. Initially this is set to the demo module but can be updated to a different module within the nunaliit_custom.js file, located in the htdocs directory.
+
+<strong>Location of nunaliit_custom.js file in your atlas:</strong><br/>
+atlas/<br/>
+└── htdocs<br/>
+­&nbsp;&nbsp;&nbsp;&nbsp;└── nunaliit_custom.js<br/>
+
+<strong>Updating nunaliit_custom.js:</strong>
+
+Within the custom service configuration portion of the nunaliit_custom.js file, you should see a line of code which looks like the following;
+
+```javascript
+customService.setOption('defaultModuleIdentifier','module.demo');
+```
+
+You will notice that the final parameter being passed to the setOption method, states the id of the demo module ‘module.demo’. To change the default module, simply replace the ‘module.demo’ id with the id of the new module you wish to have as the default.
