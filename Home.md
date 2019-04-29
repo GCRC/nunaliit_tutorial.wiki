@@ -523,12 +523,12 @@ ___
 
 The title of the module (seen in the <a href="https://offnadir.files.wordpress.com/2016/12/labelled_atlas_window1.png" target="_blank">thin bar beneath the larger navigation bar in the atlas</a>), can easily be updated to any string of text. Within the module’s directory you will find the nunaliit_module directory, which will contains the title.json file that you will need to  update.
 
-<strong>Where to find the title.json file in a module:</strong></br/>
+<h3>Where to find the title.json file in a module:</h3>
 module.demo/<br/>
 └──  nunaliit_module<br/>
 ­&nbsp;&nbsp;&nbsp;&nbsp;└── title.json</br/>
 
-<strong>Example title.json:</strong>
+<h3>Example title.json:</h3>
 
 ```javascript
 {
@@ -538,7 +538,7 @@ module.demo/<br/>
 }
 ```
 
-<strong>Updating the title of the module:</strong>
+<h3>Updating the title of the module:</h3>
 
 As seen in the example above, the title.json file can contain multiple versions of the module title for different languages. Each version of the title is identified with the language code key (e.g. “en” for English) and corresponding value of the title in that language (e.g. “Demo Atlas”).  If you wish to update the module’s title, simple update the title's text value for each required language used in your atlas (e.g. “en”:”Demo Atlas” could be updated to “en”:”Test Atlas Map”).
 
@@ -546,16 +546,53 @@ Note: If your atlas uses other languages in addition to the default English (en)
 
 ___
 
+<h2 id="#switch_to_tile_display">Switch to Tile Display</h2>
+
+By default atlas documents are shown in the side panel using the classic display format. However, the Nunaliit framework can also display documents in a tile format which can be easily adjusted in an atlas with a single line of code.
+
+The tile display can be applied to a single module, or applied to all modules throughout the atlas. To display documents in a tile display format for a specific module, you can edit the display.json file, located in the nunaliit_module directory. Within the display.json file you will need to add the key “type” and the value “tiled”.
+
+<h3>Where to find the display.json file:</h3>
+
+module name (e.g. module.demo)/<br/>
+└── nunaliit_module<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;└── display.json
+
+<h3>Example display.json:</h3>
+
+```javascript
+{
+"defaultSchemaName":"demo_doc",
+"type":"tiled"
+}
+```
+
+Alternatively, if you prefer the tile display over the classic format you can apply this preference to all modules in the atlas. This option can be applied by adding the displayFormat custom service option within the custom service portion of the window.nunaliit_custom.configuration function (located in the nunaliit_custom.js file).
+
+<h3>Location of the nunaliit_custom.js file in your atlas:</h3>
+
+atlas/<br/>
+└── htdocs<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;└── nunaliit_custom.js<br/>
+
+<h3>Example nunaliit_custom.js code addition:</h3>
+
+```customService.setOption('displayFormat','tiled');```
+
+[[https://github.com/boikle/nunaliit_tutorial/blob/master/media/tiled_display.jpg]]
+
+___
+
 <h2 id="update_default_module">Update Default Atlas Module</h2>
 
 When accessing your atlas from the root domain (e.g. http://127.0.0.1:8080) it should load a default module. Initially this is set to the demo module but can be updated to a different module within the nunaliit_custom.js file, located in the htdocs directory.
 
-<strong>Location of nunaliit_custom.js file in your atlas:</strong><br/>
+<h3>Location of nunaliit_custom.js file in your atlas:</h3>
 atlas/<br/>
 └── htdocs<br/>
 ­&nbsp;&nbsp;&nbsp;&nbsp;└── nunaliit_custom.js<br/>
 
-<strong>Updating nunaliit_custom.js:</strong>
+<h3>Updating nunaliit_custom.js:</h3>
 
 Within the custom service configuration portion of the nunaliit_custom.js file, you should see a line of code which looks like the following;
 
@@ -567,15 +604,15 @@ You will notice that the final parameter being passed to the setOption method, s
 
 ___
 
-<h2 id="navigation_bar">Navigation Bar</h2>
+<h1 id="navigation_bar">Navigation Bar</h1>
 
-<h3 id="create_navigation_bar">Create Navigation Bar</h3>
+<h2 id="create_navigation_bar">Create Navigation Bar</h2>
 
 The atlas navigation bar provides an easy way to access atlas content. This content is commonly divided between different modules and hyperlinks to those modules are listed in the navigation bar.
 
 This tutorial provides instructions on: 1) how to alter the navigation bar by editing a navigation document, 2) how to create new navigation documents, and 3) how to update the default navigation document used by an atlas.
 
-<h4>Structure of the navigation document:</h4>
+<h3>Structure of the navigation document:</h3>
 
 navigation.demo/<br/>
 ├── _id.txt<br/>
@@ -584,7 +621,7 @@ navigation.demo/<br/>
 
 The structure of the navigation document consists of three files; the _id.txt, nunaliit_navigation.json, and the nunaliit_schema.txt. The _id.txt file provides the id of the navigation document (e.g. navigation.demo). The nunaliit_schema.txt states the schema is of type ‘navigation’. The nunaliit_navigation.json contains the substance of the navigation document, organizing various links to different content.
 
-<h4>How to define a new navigation bar:</h4>
+<h3>How to define a new navigation bar:</h3>
 By default Nunaliit provides a demo navigation document, navigation.demo. Although the navigation.demo can be updated and used for the atlas’ navigation bar, atlas builders often replace these demo files with atlas specific versions. This is generally a good practice since it makes the document easier to identify as being related to a specific atlas.
 
 To define a new navigation document, make a copy of the existing navigation.demo directory. For consistency, new navigation documents often receive the name navigation.atlas_name. For example if you created an atlas about World War II called wwii, than the navigation document would be called navigation.wwii.
@@ -603,7 +640,7 @@ You now have a new navigation document with the same content as the navigation.d
 
 <i>Tip: You can make as many navigation documents as you want. Navigation documents which are not used by default, can still be viewed as a document in the side content panel. This is a useful way of creating a list of links to content which are still in development but aren’t ready for being included on the main navigation bar.</i>
 
-<h4>Sample nunaliit_navigation.json file:</h4>
+<h3>Sample nunaliit_navigation.json file:</h3>
 As previously mentioned the nunaliit_navigation.json file provides the structure for a list of links included in the navigation bar. Three attributes are used to define the structure of this json file: 1) the nunaliit_type which is given the value of “navigation”, 2) title which defines the label used for the atlas, and 3) an items attribute, which defines the links included in the navigation bar and how they’re organized. See the sample nunaliit_navigation.json file with corresponding sketch of the navigation bar below.
 
 ```javascript
@@ -680,7 +717,7 @@ As previously mentioned the nunaliit_navigation.json file provides the structure
 
 [[https://github.com/boikle/nunaliit_tutorial/blob/master/media/navbarsketch1.png]]
 
-<h4>How to add new links to the navigation document:</h4>
+<h3>How to add new links to the navigation document:</h3>
 Links in the navigation bar are represented by an object placed in an items array, which results in a list of hyperlinks in an atlas’ navigation.
 
 Each link object, consists of a title attribute, and a link URL represented by either a ‘module’ attribute (used for hyper-links to other modules in an atlas) or a ‘href’ attribute (used for any website URL, including external content). In addition to these two attributes, an item in a list can have nested content (i.e. other links) by including an items array.
@@ -709,7 +746,7 @@ For example if I wanted to add a nested link under the c top level item to the n
 }
 ```
 
-<h4>How to change the default atlas navigation document:</h4>
+<h3>How to change the default atlas navigation document:</h3>
 
 When an atlas is created, the default navigation document used by the atlas is the navigation.demo document. Although it is acceptable to use this navigation doc, you will likely want to change it as your atlas develops.
 
@@ -718,18 +755,18 @@ If you have another navigation document that you wish the atlas to use by defaul
 To update the default navigation document, simply replace where it states navigation.demo with the replacement navigation document name.
 ___
 
-<h3 id="update_atlas_title">Update Atlas Title</h3>
+<h2 id="update_atlas_title">Update Atlas Title</h2>
 
 <b>Description:</b> One of the simplest ways to give your atlas a custom look is by replacing the atlas title text with your own atlas logo. This tutorial provides instructions on this task, producing similar results as shown in the comparison example below.
 
 [[https://github.com/boikle/nunaliit_tutorial/blob/master/media/text_vs_image_title.png]]
 
-<h4>Step 1:</h4>
+<h3>Step 1:</h3>
 Start by copying the replacement title image file to the atlas htdocs directory. For this example I’ve created an images directory containing a file called logo.png, which is 200px in width and 50px in height.
 
 Note: If you’re creating an image, the Nunaliit title bar’s height is 70px by default. If you want to maintain the dimensions of the original title bar, you should make the height of the logo no larger than that.
 
-<h4>Step 2:</h4>
+<h3>Step 2:</h3>
 Replace the existing navigation document title attribute (located in the nunaliit_navigation.json file) with an empty string, “” (see example below). Note: This is required to prevent the title text from appearing over top of the image.
 
 ```javascript
@@ -742,7 +779,7 @@ Replace the existing navigation document title attribute (located in the nunalii
 }
 ```
 
-<h4>Step 3:</h4>
+<h3>Step 3:</h3>
 With the title text removed and the image file added to the htdocs directory, the remaining steps focus on updating the atlas CSS style rules. All style changes made to the atlas should be defined in the atlas.css file located in the htdocs/css/ atlas directory.
 
 The first style change is to assign the image as the background of the previous title text location, identified by the class ‘.nunaliit_title’ which is located within the ‘.nunaliit_atlas’ div. Copy the following example CSS code to the atlas.css file which defines the background as using the image file logo.png located in the images directory. Note: you will need to update the background URL to your file’s location in the htdocs directory and also update the dimensions to your desired image size.
@@ -759,7 +796,7 @@ The first style change is to assign the image as the background of the previous 
 
 At this point, your atlas should display your image in the atlas title location, once the atlas is updated. If its not appearing, make sure the location of the file is correct for the background URL.
 
-<h4>Step 4:</h4>
+<h3>Step 4:</h3>
 The final step is to increase the size of the title link to match the size of the new title image using padding. This will result in the background image behaving similar to the text title when clicked by a user.
 
 Copy the following CSS code into the atlas.css file and update the padding to match the dimensions of your image. For example if your image is 180px wide and 60px high, you will need the following rule “padding: 30px 90px”.
