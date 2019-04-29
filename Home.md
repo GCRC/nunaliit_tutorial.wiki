@@ -519,7 +519,33 @@ Using a text editor, update the _id.txt file (located within the new module dire
 
 ___
 
-<h2 id="update_default_module">Update Default Module</h2>
+<h2 id="update_module_title">Update Module Title</h2>
+
+The title of the module (seen in the <a href="https://offnadir.files.wordpress.com/2016/12/labelled_atlas_window1.png" target="_blank">thin bar beneath the larger navigation bar in the atlas</a>), can easily be updated to any string of text. Within the module’s directory you will find the nunaliit_module directory, which will contains the title.json file that you will need to  update.
+
+<strong>Where to find the title.json file in a module:</strong></br/>
+module.demo/<br/>
+└──  nunaliit_module<br/>
+­&nbsp;&nbsp;&nbsp;&nbsp;└── title.json</br/>
+
+<strong>Example title.json:</strong>
+
+```javascript
+{
+"nunaliit_type":"localized"
+,"en":"Demo Atlas"
+,"fr":"Atlas Demo"
+}
+
+<strong>Updating the title of the module:</strong>
+
+As seen in the example above, the title.json file can contain multiple versions of the module title for different languages. Each version of the title is identified with the language code key (e.g. “en” for English) and corresponding value of the title in that language (e.g. “Demo Atlas”).  If you wish to update the module’s title, simple update the title's text value for each required language used in your atlas (e.g. “en”:”Demo Atlas” could be updated to “en”:”Test Atlas Map”).
+
+Note: If your atlas uses other languages in addition to the default English (en) and French (fr), simply include the language code and corresponding translated title, in the same manner as the en and fr examples above.
+
+___
+
+<h2 id="update_default_module">Update Default Atlas Module</h2>
 
 When accessing your atlas from the root domain (e.g. http://127.0.0.1:8080) it should load a default module. Initially this is set to the demo module but can be updated to a different module within the nunaliit_custom.js file, located in the htdocs directory.
 
