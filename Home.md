@@ -546,7 +546,7 @@ Note: If your atlas uses other languages in addition to the default English (en)
 
 ___
 
-<h2 id="#switch_to_tile_display">Switch to Tile Display</h2>
+<h2 id="switch_to_tile_display">Switch to Tile Display</h2>
 
 By default atlas documents are shown in the side panel using the classic display format. However, the Nunaliit framework can also display documents in a tile format which can be easily adjusted in an atlas with a single line of code.
 
