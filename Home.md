@@ -293,20 +293,21 @@ Although you’re not prevented from using your own directory structure, adoptin
 When editing atlas files, ensure that your text editor is set to utf-8 character encoding when editing and saving files. In some cases, text editors can add special characters or may leave temp files in the directory you’re editing in, so take care when selecting a text editor to edit files.
 ___
 
-<h1 id="create_a_schema">Create a Schema</h1>
-<b>What is a schema?: </b>
+<h1 id="schemas">Schemas</h1>
+<h2 id="create_a_schema">Create a Schema</h2>
+<h3>What is a schema?: </h3>
 
 A schema provides guidelines for Nunaliit in the creation, editing and viewing of documents. They allow atlas builders a means to define what data to collect and how it should be viewed by the user. However, it’s important to note that how a schema is defined shouldn’t be viewed as hard set rules, but rather suggestions of the type of content expected in a document.
 
 By default each atlas provides a demo document schema, a demo comment schema and a demo media schema. These schemas provide a new atlas builders a place to start testing out the functionality of the atlas right away. However, if you continue to use Nunaliit, you will likely need to build your own schema for a specific project. This tutorial provides the steps for creating your own schemas.
 
-<b>Designing a schema definition: </b>
+<h3>Designing a schema definition:</h3>
 
 Typically when designing a schema, an atlas builder should first consider what data will be collected, and how to segment it into it’s core components. For example, an atlas which focuses on financial institutions, may contain data on banks, bank staff, bank clients, and transactions. This data can be simplified into three schemas: bank, person, and transaction. Notice that both bank staff and bank clients are merged into a single person schema, since their data will likely contain similar information. See below for an example of the fields needed for these three schemas.
 
 [[https://github.com/boikle/nunaliit_tutorial/blob/master/media/schemadesign.png]]
 
-<b>Add a schema to the atlas: </b>
+<h3>Add a schema to the atlas:</h3>
 
 To add a new schema to the atlas, you will need to run the command ‘nunaliit add-schema –id schemaid’ from the root directory of the atlas (similar to how you would run the update or run commands).
 <pre> e.g. ../nunaliit2-couch-sdk-2.2.6/bin/nunaliit add-schema --id bank</pre>
@@ -381,7 +382,7 @@ Using the schema designs shown above, I’ve included three examples of the defi
 }
 ```
 
-<p><b>Person Schema Definition: </b></p>
+<b>Person Schema Definition:</b>
 ```javascript
 {
     "group": "testatlas"
@@ -411,8 +412,8 @@ Using the schema designs shown above, I’ve included three examples of the defi
 }
 ```
 
-<p><b>Transaction Schema Definition: </b></p>
-[code language="javascript" gutter="false"]
+<b>Transaction Schema Definition:</b>
+```javascript
 {
     "group": "testatlas"
     ,"id": "transaction"
@@ -448,18 +449,19 @@ Using the schema designs shown above, I’ve included three examples of the defi
     }
     ]
 }
-[/code]
+```
 
-<b>Updating Schemas:</b>
+<h3>Updating Schemas:</h3>
 Once the definition.json files are updated with the new schema design structures, you can update the schemas in a number of ways. You can either update each schema individually or you can update all of the schemas at once.
 
-<b>Update a specific schema: </b>
+<h3>Update a specific schema:</h3>
 <pre> e.g. ../nunaliit2-couch-sdk-2.2.6/bin/nunaliit update-schema --name testatlas_bank</pre>
 Note: The name of the schema is typically the groupname_schemaid. If you are unsure of the name of the schema, you should consult the name.txt file within the schema’s directory
 
-<b>Update all schemas:</b>
+<h3>Update all schemas:</h3>
 <pre> e.g. ../nunaliit2-couch-sdk-2.2.6/bin/nunaliit update-schema --all</pre>
-<b>Updating the Atlas:</b>
+
+<h4>Updating the Atlas after updating a schema:</h4>
 
 The update-schema tool updates each of the files in the schema directory with the newly defined schema’s structure. However these changes won’t be seen in the atlas until the atlas it’s self is updated.
 <pre> e.g. ../nunaliit2-couch-sdk-2.2.6/bin/nunaliit update</pre>
@@ -467,19 +469,20 @@ Following the update of the atlas, you should now be able to use these schemas i
 
 [[https://github.com/boikle/nunaliit_tutorial/blob/master/media/screenshotofschemadisplay.png]]
 
-<b>Customizing your schema:</b>
+<h3>Customizing your schema:</h3>
 
 Using the add-schema and update-schema tools allows for quick creation and updating of schema documents in Nunaliit. However, you are not limited to the use of these tools. You can edit the files in the schema directory, allowing an atlas builder to customize your schema’s design. Note: If you decided to customize a schema, you will likely want to delete your definition.json file from the schema directory to prevent your custom changes being overwritten accidentally with the nunaliit update-schema --all.
 
 ___
 
-<h1 id="create_a_module">Create a module</h1>
+<h1 id="module">Modules</h1>
+<h2 id="create_a_module">Create a module</h2>
 
 Modules provide a means to organize the atlas into related content. They can contain a variety of data, and be presented in numerous formats including the use of dynamic maps, canvases, or if you prefer a simple html page containing traditional content like text and media.
 
 The easiest method to create a new module, is to simply copy an existing module and update the id file. The following tutorial will provide instructions on how to accomplish this task.
 
-<strong>Basic Structure of a Module:</strong>
+<h3>Basic Structure of a Module:</h3>
 module.demo/<br/>
 ├── _id.txt<br/>
 ├── nunaliit_module<br/>
@@ -496,8 +499,7 @@ module.demo/<br/>
 │ └── title.json<br/>
 └── nunaliit_schema.txt<br/>
 
-<strong>Copying an existing module:</strong>
-
+<h3>Copying an existing module:</h3>
 Within the docs directory of your atlas, first locate an existing module which you can copy.  Note: If you’ve just created an atlas, a template for a module called module.demo should be available for copying.
 
 To copy an existing module via the terminal, type the following command (Note: the Unix copy command ‘cp’ requires you to add the ‘-r’ recursive option in order to copy the directory and its contents):
@@ -509,7 +511,7 @@ e.g. ```cp -r module.demo module.testatlas_map```
 
 Note: If you’re working in a GUI, you can alternatively copy the directory and paste it with a new name in the docs directory, as you would copy any directory on your OS.
 
-<strong>Updating the ID of the new module:</strong>
+<h3>Updating the ID of the new module:</h3>
 
 Following the copying of the module, you should now have two modules with different directory names. However you still need to update the id of the new module, so that its different from the original module it was copied from.
 
