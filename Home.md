@@ -536,6 +536,7 @@ module.demo/<br/>
 ,"en":"Demo Atlas"
 ,"fr":"Atlas Demo"
 }
+```
 
 <strong>Updating the title of the module:</strong>
 
