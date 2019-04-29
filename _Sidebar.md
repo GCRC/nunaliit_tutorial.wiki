@@ -4,7 +4,7 @@
 <li><a href="#schemas">Schemas</a><br/><ul>
 <li><a href="#create_a_schema">Create a Schema</a><br/></li>
 </ul></li>
-<li><a href="#create_a_module">Create a Module</a><br/><ul>
+<li><a href="#module">Modules</a><br/><ul>
 <li><a href="#create_a_module">Create a Module</a><br/></li>
 </ul></li>
 </ul>
