@@ -129,7 +129,7 @@ With a copy of Ubuntu downloaded, you will now create a virtual machine using th
 <h2>Step 4 - Download the Nunaliit software development kit:</h2>
 
 <p><a href="http://nunaliit.org" target="_blank">Nunaliit</a> releases can be downloaded from the following <a href="https://github.com/GCRC/nunaliit/releases" target="_blank">website</a>.</p>
-<p>Pick the latest release (2.2.6 at the time of this instruction) and download the Nunaliit development kit (SDK) tar ball (e.g. nunaliit2-couch-sdk-2.2.6-nunaliit.tar.gz). Note: v. 2.2.9 Snapshot is now released.</p>
+<p>Pick the latest release (2.2.6 at the time of this instruction) and download the Nunaliit development kit (SDK) tar ball (e.g. nunaliit2-2.2.6-nunaliit.tar.gz). Note: v. 2.2.9 Snapshot is now released.</p>
 <p>Next you will need to uncompress/extract the tar-ball's files. You can either double click the file and uncompress/extract it to the desired directory using the graphical user interface, or you can uncompress/extract the files through the terminal (see command below).</p>
 <code>tar –xzvf nunallit2-couch-sdk-2.2.6-nunaliit.tar.gz</code>
 
