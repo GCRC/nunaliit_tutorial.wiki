@@ -36,7 +36,7 @@ With a copy of Ubuntu downloaded, you will now create a virtual machine using th
 </li>
 </ul>
 
-<p>Next you will need to provide the amount of memory available to the virtual machine. Note: A minimum of 4096 MB should be used for Ubuntu. (Note you can change this value afterwards through the settings.</p>
+<p>Next you will define the amount of memory available to the virtual machine. Note: A minimum of 4096 MB should be used for Ubuntu 18.04. (Note you can change this value afterwards through the settings.</p>
 
 <p>Finally you will need to create a virtual hard disk now by selecting ‘Create a virtual hard disk now’ and click <strong>Create</strong>.</p>
 
