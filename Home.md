@@ -92,29 +92,38 @@ With a copy of Ubuntu downloaded, you will now create a virtual machine using th
 
 <h2>Step 3 - Installing Nunaliit prerequisites:</h2>
 
-<p>Now that Ubuntu is installed on your virtual machine and you have logged in with your Ubuntu username and password. Open the program called terminal (you can find it by clicking the window’s key or clover leaf key and type terminal into the search window)</p>
+<p>Now that Ubuntu is installed on your virtual machine and you have logged in with your Ubuntu username and password. Open the program called terminal (you can find it by clicking the window’s key or clover leaf key and type terminal into the search window). To see the latest updated pre-requisite documentation please consult the <a href="https://github.com/GCRC/nunaliit/wiki/Prerequisite-install-on-Ubuntu-18.04-LTS">nunaliit wiki documentaiton</a>.</p>
 
 <h3>Step 3.1 - Get the latest updates and upgrade software:</h3>
 
 <p>In the terminal, type the following commands:</p>
 <code>sudo apt-get update</code>
-<p>'sudo apt-get update' retrieves the latest list of software available via apt-get (Note: You will be prompted for your password when you type sudo for the first time. This is the same password as the one provided for your user account).</p>
-<code>sudo apt-get upgrade</code>
-<p>'sudo apt-get upgrade' downloads the latest software for your system. Next type <strong>Y</strong> to install the latest software updates.</p>
+<p>'sudo apt update' retrieves the latest list of software available via apt (Note: You will be prompted for your password when you type sudo for the first time. This is the same password as the one provided for your user account).</p>
+<code>sudo apt upgrade</code>
+<p>'sudo apt upgrade' downloads the latest software for your system. Next type <strong>Y</strong> to install the latest software updates.</p>
 
 <h3>Step 3.2 - Install Java on your system:</h3>
-<code>sudo apt-get install -y openjdk-8-jre-headless</code>
+<code>sudo apt install -y openjdk-8-jre-headless</code>
 
-<h3>Step 3.3 - Install Couchdb:</h3>
-<code>sudo apt-get install -y couchdb</code>
+<h3>Step 3.3 - Install Couchdb (as root):</h3>
+<p>If you're not root, type <code>sudo bash</code> into the terminal. Next each of the following commands into the terminal in the order they are presented below.</p>
+<code>apt install apt-transport-https curl</code><br/>
+<code>echo "deb https://apache.bintray.com/couchdb-deb bionic main" | sudo tee -a /etc/apt/sources.list</code><br/>
+<code>curl -L https://couchdb.apache.org/repo/bintray-pubkey.asc | sudo apt-key add -</code><br/>
+<code>apt update</code><br/>
+<code>apt install -y couchdb</code><br/>
+<p> During the installation of couchdb you will be prompted for a few configurations. Select 'standalone', a bind address of '0.0.0.0', and lastly supply an admin password for couchdb (make sure to remember this password, since you will need it when you create Nunaliit atlases).
 
-<h3>Step 3.4 - Install FFMpeg:</h3>
+<p>Lastly you will need to restart couchdb by typing the following command into the terminal</p>
+<code>systemctl restart couchdb</code>
 
-<code>sudo apt-get install -y ffmpeg libav-tools ubuntu-restricted-extras libavcodec-extra</code>
+<h3>Step 3.4 - Install ImageMagick:</h3>
 
-<h3>Step 3.5 - Install ImageMagick:</h3>
+<code>sudo apt install -y imagemagick</code>
 
-<code>sudo apt-get install -y imagemagick</code>
+<h3>Step 3.5 - Install FFMpeg:</h3>
+
+<code>sudo apt install -y ffmpeg ubuntu-restricted-extras</code>
 
 <h2>Step 4 - Download the Nunaliit software development kit:</h2>
 
