@@ -45,7 +45,7 @@ With a copy of Ubuntu downloaded, you will now create a virtual machine using th
 <h3>Step 2.4 - Create Virtual Hard Disk:</h3>
 <p>Define the location to save the virtual hard disk image (typically within the VirtualBox VMs directory defined in the previous step).</p>
 <p>Select the amount of hard drive space to allocate (10.00 GB is the default). If you can provide additional space this is recommended.</p>
-<p> Next select the hard disk file type: 'VDI VirtualBox disk image', and click the 'Dynamically allocated' Storage o physical hard disk option, and lastly click <strong>Next</strong>.</p>
+<p> Next select the hard disk file type: 'VDI VirtualBox disk image', and click the 'Dynamically allocated' Storage on physical hard disk option, and lastly click <strong>Next</strong>.</p>
 
 [[https://github.com/boikle/nunaliit_tutorial/blob/master/media/createvirtualharddisk.png]]
 
