@@ -19,52 +19,42 @@ With a copy of Ubuntu downloaded, you will now create a virtual machine using th
 [[https://github.com/boikle/nunaliit_tutorial/blob/master/media/virtualboxscreenshot.png]]
 
 <h3>Step 2.3 - Create a new virtual machine:</h3>
-<p>Provide the name of the OS and select the correct type and version. In our case it will be;</p>
+<p>Provide the name of the virtual machine, the VM folder, and select the correct type and version. In our case it will be;</p>
 
 <ul>
 <li>
-<p>Name: Ubuntu 16.04</p>
+<p>Name: Ubuntu 18.04</p>
+</li>
+<li>
+<p>Machine Folder: the_directory_you_wish_to_store_vms/VirtualBox VMs </p>
 </li>
 <li>
 <p>Type: Linux</p>
 </li>
 <li>
-<p>Version: Ubuntu (32bit) (Note: this may be 64 bit depending on Step 1)</p>
+<p>Version: Ubuntu (64bit) (Note: this may be 32 bit depending on Step 1)</p>
 </li>
 </ul>
 
-[[https://github.com/boikle/nunaliit_tutorial/blob/master/media/newlinuxvm.png]]
+<p>Next you will need to provide the amount of memory available to the virtual machine. Note: A minimum of 4096 MB should be used for Ubuntu. (Note you can change this value afterwards through the settings.</p>
 
-<h3>Step 2.4 - Define the memory size available for the virtual machine:</h3>
-<p>Note: A minimum of 2048 MB should be used for Ubuntu. (Note you can change this value afterwards through the settings. If you have memory to spare, providing more than 2048 MB is recommended for improved performance of Nunaliit)</p>
+<p>Finally you will need to create a virtual hard disk now by selecting ‘Create a virtual hard disk now’ and click <strong>Create</strong>.</p>
 
-[[https://github.com/boikle/nunaliit_tutorial/blob/master/media/memorysize.png]]
+[[https://github.com/boikle/nunaliit_tutorial/blob/master/media/createvirtualmachine.png]]
 
-<h3>Step 2.5 - Create a virtual hard disk:</h3>
-<p>Select ‘Create a virtual hard disk now’ and click <strong>Create</strong>.</p>
+<h3>Step 2.4 - Create Virtual Hard Disk:</h3>
+<p>Define the location to save the virtual hard disk image (typically within the VirtualBox VMs directory defined in the previous step).</p>
+<p>Select the amount of hard drive space to allocate (10.00 GB is the default). If you can provide additional space this is recommended.</p>
+<p> Next select the hard disk file type: 'VDI VirtualBox disk image', and click the 'Dynamically allocated' Storage o physical hard disk option, and lastly click <strong>Next</strong>.</p>
 
-[[https://github.com/boikle/nunaliit_tutorial/blob/master/media/virtualharddisk.png]]
+[[https://github.com/boikle/nunaliit_tutorial/blob/master/media/createvirtualharddisk.png]]
 
-<h3>Step 2.6 - Virtual disk type:</h3>
-<p>Select the hard disk file type: ‘VirtualBox disk image’, and then click <strong>Next</strong>.</p>
-
-[[https://github.com/boikle/nunaliit_tutorial/blob/master/media/virtualdisktype.png]]
-
-<h3>Step 2.7 - Select dynamically allocated for the disk:</h3>
-
-[[https://github.com/boikle/nunaliit_tutorial/blob/master/media/dynamicorfixedsize.png]]
-
-<h3>Step 2.8 - Set the file location and size:</h3>
-<p>Set the size of the virtual hard disk and the folder location. Make sure to provide enough space for the work you intended to do in the virtual environment.</p>
-
-[[https://github.com/boikle/nunaliit_tutorial/blob/master/media/filelocationandsize.png]]
-
-<h3>Step 2.9 - Run the virtual machine:</h3>
+<h3>Step 2.5 - Run the virtual machine:</h3>
 <p>Select the virtual machine you wish to run (if you only have one, it will automatically be selected). Under the Storage section click '<strong>[Optical Drive] Empty'</strong>, select the option '<strong>Choose disk image ...</strong>' and then select the Ubuntu iso file you downloaded in <strong>Step 1</strong>. Lastly click the <strong>Start</strong> button. Note: If you see an error message stating, ‘FATAL: No bootable medium found! System halted.’ This likely means you need to select the iso file you downloaded in <strong>Step 1</strong> to be booted.</p>
 
 [[https://github.com/boikle/nunaliit_tutorial/blob/master/media/runcreatedvm.png]]
 
-<h3>Step 2.10 - Installing Ubuntu on the virtual machine:</h3>
+<h3>Step 2.6 - Installing Ubuntu on the virtual machine:</h3>
 <p>After a couple minutes, an Ubuntu install window should pop up. Next, click the <strong>Install Ubuntu</strong> button.</p>
 
 [[https://github.com/boikle/nunaliit_tutorial/blob/master/media/installubuntu.png]]
