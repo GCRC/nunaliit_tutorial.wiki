@@ -59,7 +59,11 @@ With a copy of Ubuntu downloaded, you will now create a virtual machine using th
 
 [[https://github.com/boikle/nunaliit_tutorial/blob/master/media/installubuntu.png]]
 
-<p>Check both boxes on the preparing to install Ubuntu screen and click the<strong> Continue</strong> button</p>
+<p>Define the keyboard layout, and click the <strong>Continue</strong> button.</p>
+
+[[https://github.com/boikle/nunaliit_tutorial/blob/master/media/definekeyboardlayout.png]]
+
+<p>Check both the 'Normal installation' box and 'Download updates while installing Ubuntu' box on the Updates and other software screen and click the<strong> Continue</strong> button</p>
 
 [[https://github.com/boikle/nunaliit_tutorial/blob/master/media/preparingtoinstallubuntu.png]]
 
@@ -67,17 +71,13 @@ With a copy of Ubuntu downloaded, you will now create a virtual machine using th
 
 [[https://github.com/boikle/nunaliit_tutorial/blob/master/media/installationtype.png]]
 
-<p>You will then be asked to confirm you want to write these changes to disk, and you will need to click <strong>Continue</strong>.</p>
+<p>You will then be asked to confirm you want to write these changes to disks, and you will need to click <strong>Continue</strong>.</p>
 
 [[https://github.com/boikle/nunaliit_tutorial/blob/master/media/writechangestodisk.png]]
 
 <p>Define where you are in the world (this will set your timezone/clock on the desktop) and then click <strong>Continue</strong>.</p>
 
 [[https://github.com/boikle/nunaliit_tutorial/blob/master/media/whereareyou.png]]
-
-<p>Define the keyboard layout, and click the <strong>Continue</strong> button.</p>
-
-[[https://github.com/boikle/nunaliit_tutorial/blob/master/media/definekeyboardlayout.png]]
 
 <p>Provide your user information for your user account in Ubuntu, and then click <strong>Continue</strong>. Make sure to remember your username and password (you will need these to log into the system after your installation and for downloading/installing new software).</p>
 
