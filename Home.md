@@ -128,20 +128,14 @@ With a copy of Ubuntu downloaded, you will now create a virtual machine using th
 <h2>Step 4 - Download the Nunaliit software development kit:</h2>
 
 <p><a href="http://nunaliit.org" target="_blank">Nunaliit</a> releases can be downloaded from the following <a href="https://github.com/GCRC/nunaliit/releases" target="_blank">website</a>.</p>
-<p>Pick the latest release (2.2.6 at the time of this instruction) and download the Nunaliit development kit (SDK) tar ball (e.g. nunallit2-couch-sdk-2.2.6-nunaliit.tar.gz). Note: v. 2.2.9 Snapshot is now released.</p>
+<p>Pick the latest release (2.2.9-SNAPSHOT at the time of this instruction) and download the Nunaliit development kit (SDK) tar ball (e.g. nunaliit_2.2.9-SNAPSHOT_2019-09-30_44670e5.tar.gz).</p>
 <p>Next you will need to uncompress/extract the tar-ball's files. You can either double click the file and uncompress/extract it to the desired directory using the graphical user interface, or you can uncompress/extract the files through the terminal (see command below).</p>
-<code>tar –xzvf nunallit2-couch-sdk-2.2.6-nunaliit.tar.gz</code>
+<code>tar –xzvf nunaliit_2.2.9-SNAPSHOT_2019-09-30_44670e5.tar.gz</code>
 
-<h2>Step 5 - Change CouchDB Admin Password:</h2>
-<p>Before you can run an atlas you will first need to add an admin account in CouchDB. Start by opening a browser by going to the following url: http://127.0.0.1:5984/_utils (CouchDB's futon page). Note: If CouchDB is installed by not running, you may need to start the service from the terminal, see this <a href="https://offnadir.wordpress.com/2016/11/18/quick-tip-start-couchdb-from-terminal/" target="_blank" rel="noopener">post</a> for instructions.</p>
-<p>Click on the link ‘<strong>Fix this</strong>’, located at the bottom right-hand corner. Then in the create server admin window, add an admin password by typing admin into the username text field and then a password into the password field (Note: make sure to write this password down, you will need it to run Nunaliit).</p>
-
-[[https://github.com/boikle/nunaliit_tutorial/blob/master/media/changecouchdbpassword.png]]
-
-<h2>Step 6 - Create a new Nunaliit Atlas:</h2>
+<h2>Step 5 - Create a new Nunaliit Atlas:</h2>
 
 <p>You can create a new Nunaliit atlas using the following command in terminal. Note: make sure your current directory contains the extracted SDK sub-directory from the tar-ball:</p>
-<code>./nunaliit2-couch-sdk-2.2.6/bin/nunaliit create</code>
+<code>./nunaliit_2.2.9-SNAPSHOT_2019-09-30_44670e5/bin/nunaliit create</code>
 <p>Provide the information for configuring a new atlas.</p>
 
 <ul>
@@ -163,16 +157,16 @@ With a copy of Ubuntu downloaded, you will now create a virtual machine using th
 
 <h2>Step 7 – Update and Run a Nunaliit Atlas:</h2>
 
-<p>Once the atlas has been created, it will need to be updated first and then run. Start by changing the directory to the new atlas sub-directory, and then run the atlas update command as follows (Note: you may need to update the command below, if your copy of Nunaliit is located elsewhere):</p>
-<code>../nunaliit2-couch-sdk-2.2.6/bin/nunaliit update </code>
+<p>Once the atlas has been created, it will need to be updated first and then run. Start by changing the directory to the new atlas sub-directory <code>cd <new-atlasdir></code>, and then run the atlas update command as follows (Note: you may need to update the command below, if your copy of Nunaliit is located elsewhere):</p>
+<code>../nunaliit_2.2.9-SNAPSHOT_2019-09-30_44670e5/bin/nunaliit update </code>
 <p>and then type the following to run the atlas:</p>
-<code>../nunaliit2-couch-sdk-2.2.6/bin/nunaliit run</code>
-<p>To see your atlas up and running go to the URL <span style="font-family: Courier New, monospace;">http://127.0.0.1:8080</span> (Note: replace the port 8080 with the port you provided in the initial create procedure if it’s different).</p>
+<code>../nunaliit_2.2.9-SNAPSHOT_2019-09-30_44670e5/bin/nunaliit run</code>
+<p>To see your atlas up and running go to the URL <code>http://127.0.0.1:8080</code> (Note: replace the port 8080 with the port you provided in the initial create procedure if it’s different).</p>
 
-[[https://github.com/boikle/nunaliit_tutorial/blob/master/media/newnunaliitschema.png]]
+[[https://github.com/boikle/nunaliit_tutorial/blob/master/media/newnunaliitatlas.png]]
 
 <h2>Step 8 – Stop a running atlas:</h2>
-<p>To stop the running atlas, type CTRL+C in the terminal</p>
+<p>To stop the running atlas, type <code>CTRL+C</code> in the terminal</p>
 
 ___
 
