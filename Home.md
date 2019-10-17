@@ -146,7 +146,7 @@ With a copy of Ubuntu downloaded, you will now create a virtual machine using th
 <p>Note: many of the fields used for creating an atlas have default values (shown in [ ]), to accept these values simply hit enter/return.</p>
 </li>
 <li>
-<p>Update the admin password to the new CouchDB admin password provided in <strong>Step 5</strong>.</p>
+<p>Update the admin password to the new CouchDB admin password provided in <strong>Step 3.3</strong>.</p>
 </li>
 <li>
 <p>See the screenshot of the create atlas configuration questions below;</p>
