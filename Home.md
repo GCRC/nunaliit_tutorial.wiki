@@ -576,6 +576,46 @@ atlas/<br/>
 
 ___
 
+<h2 id="set_map_bounding_box">Set Initial Bounding Box for the Module Map Display</h2>
+
+The initial map extent (bounding box) is set over Ottawa, Ontario, Canada. However it's unlikely that your project's study area will be centered over this region. To change this starting map extent for your module, you will need to update your module's map.json file. 
+
+<h3>Location of map.json file in your module:</h3>
+
+module name (e.g. module.demo)/<br/>
+└── nunaliit_module<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;└── map.json
+
+<h3>Updating map.json:</h3>
+
+Within the map.json file, you should see a key called coordinates with a property called initialBounds (see example below);
+
+```javascript
+{
+	"coordinates": {
+		"initialBounds": [-75.72,45.41,-75.67,45.43]
+		,"autoInitialBounds": false
+	}
+...
+}
+```
+
+The initialBounds property represents the approximate starting area shown by the map, and is denoted using an array of x and y coordinates e.g. [x1, y1, x2, y2]. The x1 and y1 values represent the bottom left corner of the map, and the x2 and y2 values represent the upper right corner of the map. 
+
+To change your starting map area, simply replace the x and y values in the initialBounds property to your desired study area. Once this is complete, save the changes in the file, and run a `nunaliit update` on your atlas. Your map module should now start with a new bounding box.
+
+Note: In the above code block, the x and y coordinates are longitude and latitude decimal degree values (in that order). If your map is using a different reference system for displaying geographic data, you may need to use a different unit of measurement (e.g. metres).
+
+<h4>Steps for determining a new study area's bounding box x/y coordinates:</h4>
+1. Move the map in Nunaliit to your desired starting extent using the zoom and pan tools (i.e. drag the map to the choosen location and zoom in or out as required.
+2. Move your cursor to the lower left corner of the map, and make a note of the coordinate position displayed in the bottom right corner of the map (e.g. -55.1234, 12.5678).
+3. Now move your cursor to the top right corner of the map, and make a note of the coordinates in the same manner described in step 2.
+4. You should now have two coordinate pairs. The coordinates from step 2 will replace your x1 and y1 values in the initialBounds property, and the coordinates from step 3 will replace your x2 and y2 values. 
+
+<h3>Auto Initial Bounds:</h3>
+If you're frequently updating your initial bounding box as new data is entered into you atlas, another option is to have the map the initial bounds to the full extent of your atlases data. This feature can be set by changing the property value of 'autoInitialBounds' from `false` to `true`. Note: This will override the bounding box set in the 'initialBounds' property. 
+___
+
 <h2 id="update_default_module">Update Default Atlas Module</h2>
 
 When accessing your atlas from the root domain (e.g. http://127.0.0.1:8080) it should load a default module. Initially this is set to the demo module but can be updated to a different module within the nunaliit_custom.js file, located in the htdocs directory.
