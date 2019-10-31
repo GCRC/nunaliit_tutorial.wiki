@@ -614,6 +614,7 @@ Note: In the above code block, the x and y coordinates are longitude and latitud
 
 <h3>Auto Initial Bounds:</h3>
 If you're frequently updating your initial bounding box as new data is entered into you atlas, another option is to have the map the initial bounds to the full extent of your atlases data. This feature can be set by changing the property value of 'autoInitialBounds' from `false` to `true`. Note: This will override the bounding box set in the 'initialBounds' property. 
+
 ___
 
 <h2 id="update_default_module">Update Default Atlas Module</h2>
