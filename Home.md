@@ -617,6 +617,37 @@ If you're frequently updating your initial bounding box as new data is entered i
 
 ___
 
+<h2 id="enable_wheel_zoom">Enable Mouse Wheel Zoom on Module Map</h2>
+
+Zooming on the map can be performed in a number of ways; 1) double clicking on a map location will zoom in one level, 2) Clicking the '+' or '-' zoom buttons on the map, or 3) holding down 'shift' + clicking and dragging an area you wish to zoom to. 
+
+However another zoom option is enabling zooming when the mouse wheel is rotated. This functionality can be enabled in a module by editing the map.json file.
+
+<h3>Location of map.json file in your module:</h3>
+
+module name (e.g. module.demo)/<br/>
+└── nunaliit_module<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;└── map.json
+
+<h3>Enabling wheel zoom in the map.json:</h3>
+
+To enable wheel zoom on the map simply add the follwing line to your map.json file `"enableWheelZoom": true`, save the changes, and perform a `nunaliit update` on the atlas.
+ 
+```javascript
+{
+...
+	,"backgrounds": [
+		...
+	]
+	,"overlays": [
+		...
+	]
+	,"toggleClick": true
+	,"enableWheelZoom": true
+}
+```
+___
+
 <h2 id="update_default_module">Update Default Atlas Module</h2>
 
 When accessing your atlas from the root domain (e.g. http://127.0.0.1:8080) it should load a default module. Initially this is set to the demo module but can be updated to a different module within the nunaliit_custom.js file, located in the htdocs directory.
