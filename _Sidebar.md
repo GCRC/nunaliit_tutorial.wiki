@@ -10,6 +10,7 @@
 <li><a href="#switch_to_tile_display">Switch To Tile Display</a><br/></li>
 <li><a href="#set_map_bounding_box">Set Initial Bounding Box for the Module Map Display</a><br/></li>
 <li><a href="#enable_wheel_zoom">Enable Wheel Zoom</a><br/></li>
+<li><a href="#setting_up_a_wiki_doc_module">Setting up a wiki document module</a><br/></li>
 <li><a href="#update_default_module">Update Default Atlas Module</a><br/></li>
 </ul></li>
 <li><a href="#navigation_bar">Navigation Bar</a><br/><ul>
