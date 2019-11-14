@@ -663,12 +663,12 @@ module name (e.g. module.demo)/<br/>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;└── en.html (or other localized html documents, e.g. fr.html)<br/>
 
 <h3>Expand the side panel to the full screen width:</h3>
-The first step in setting up a wiki document module, is to remove either the map.json or canvas.json from the module’s nunaliit_module directory. Doing so will free up this portion of the screen to be used by the wiki document.<br/>
+The first step in setting up a wiki document module, is to remove either the map.json or canvas.json from the module’s nunaliit_module directory. Doing so will free up this portion of the screen to be used by the wiki document.<br/><br/>
 
 Note: If you don’t want to remove the map or canvas from the module, then you can skip this step.
 
 <h3>Create a wiki document:</h3>
-If you have a document already created which you wish to display, you can skip this step. Otherwise you will need to create a document as you typically would, which contains a textarea field which is wiki-transformed.<br/>
+If you have a document already created which you wish to display, you can skip this step. Otherwise you will need to create a document as you typically would, which contains a textarea field which is wiki-transformed.<br/><br/>
 
 Note: Typically a new wiki-document schema is created which usually contains only two fields; 1) a title text field for giving a brief for the wiki-document, and 2) a textarea field which has wiki-transformed. See sample schema definition below; 
 
@@ -700,7 +700,7 @@ Note: Typically a new wiki-document schema is created which usually contains onl
 ```
 
 <h3>Showing a document within the introduction panel:</h3>
-The next step is to update the en.html file in the introduction content directory. You will replace the HTML content with the content shown below, and replace the document id "123456789" with the id of your wiki document.
+The next step is to update the en.html file in the introduction content directory. You will replace the HTML content with the content shown below, and replace the document id "123456789" with the id of your wiki document.<br/><br/>
 
 Sample module introduction content en.html document:
 ```html
@@ -712,7 +712,7 @@ Sample module introduction content en.html document:
 Note: If the same content is being shown in all languages, you should also remove all other localized html documents (e.g. fr.html) if they exist.
 
 <h3>Add a utility to show edit buttons on the bottom of the wiki document (optional):</h3>
-At this point the wiki document should be showing in your module, however if you wish to edit this document you will need to search for the document, view it, and then edit it in the typical editting manner. An easier approach would be to show an edit button directly below the wiki document so that logged-in users can easily edit the document. 
+At this point the wiki document should be showing in your module, however if you wish to edit this document you will need to search for the document, view it, and then edit it in the typical editting manner. An easier approach would be to show an edit button directly below the wiki document so that logged-in users can easily edit the document. <br/><br/>
 
 To add this edit functionality, an existing utilities.json document needs to be updated to include the "selectDocumentOnModuleIntroduction" utility as shown below. Copy the four lines relating to the utilityType (including the curly brackets), and replace the docId with the same wiki document id used in the step above.
 
