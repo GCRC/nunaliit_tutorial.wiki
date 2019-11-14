@@ -650,7 +650,7 @@ ___
 
 <h2 id="setting_up_a_wiki_doc_module">Setting up a wiki document module:</h2>
 
-Often atlases include a module solely for sharing information on a project, whether this is an overview of the project, details about partners, or contact information. Although you could simply add content directly to the module’s introduction content page found within the module, often a better option is to display this content in a wiki document. Wiki documents are easier to edit through the browser, and offer a simpler markup compared to html which has a built in help document in the atlas. 
+Often atlases include a module solely for sharing information on a project, whether this is an overview of the project, details about partners, or contact information. Although you could simply add content directly to the module’s introduction content page(s) found within the module. Often a better option is to display this content in a wiki document. Wiki documents are easier to edit through the browser, and offer a simpler markup compared to HTML which has a built in help document in the atlas. 
 
 <h3>Location of nunaliit module files:</h3>
 
@@ -663,17 +663,44 @@ module name (e.g. module.demo)/<br/>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;└── en.html (or other localized html documents, e.g. fr.html)<br/>
 
 <h3>Expand the side panel to the full screen width:</h3>
-The first step in setting up a wiki document module, is to remove either the map.json or canvas.json  from the module’s nunaliit_module directory. Doing so will free up this portion of the screen to be used by the wiki document. 
+The first step in setting up a wiki document module, is to remove either the map.json or canvas.json from the module’s nunaliit_module directory. Doing so will free up this portion of the screen to be used by the wiki document. 
 
-Note: If you don’t want to remove the map or canvas from the module, then you can skip this step. 
+Note: If you don’t want to remove the map or canvas from the module, then you can skip this step.
 
 <h3>Create a wiki document:</h3>
-If you have a document already created you can skip this step. Otherwise you will need to create a document as you typically would, which contains a textarea field which is wiki-transformed.
+If you have a document already created which you wish to display, you can skip this step. Otherwise you will need to create a document as you typically would, which contains a textarea field which is wiki-transformed.
 
-Note: Typically a new wiki-document schema is created which usually contains only two fields; 1) a title text field for giving a brief for the wiki-document, and 2) a textarea field which has wiki-transformed.
+Note: Typically a new wiki-document schema is created which usually contains only two fields; 1) a title text field for giving a brief for the wiki-document, and 2) a textarea field which has wiki-transformed. See sample schema definition below; 
+
+```json
+{
+    "group": "myatlas"
+    ,"id": "wikidoc"
+    ,"label": "My Atlas Wiki Document"
+    ,"relatedSchemas": []
+    ,"initialLayers": []
+    ,"attributes": [
+        {
+           "type": "string"
+            ,"id": "title"
+            ,"label": "Title"
+            ,"includedInBrief": true
+            ,"excludedFromDisplay": true
+        }
+        ,{
+            "type": "localized"
+            ,"id": "content"
+            ,"label": "Content"
+            ,"includedInBrief": false
+            ,"textarea": true
+            ,"wikiTransform": true
+        }
+    ]
+}
+```
 
 <h3>Showing a document within the introduction panel:</h3>
-The next step is to update the en.html file in the introduction content directory. You will replace the html content with the content shown below, and will replace the document id "123456789" with the id of your wiki document.
+The next step is to update the en.html file in the introduction content directory. You will replace the HTML content with the content shown below, and replace the document id "123456789" with the id of your wiki document.
 
 Sample module introduction content en.html document:
 ```html
@@ -684,7 +711,7 @@ Sample module introduction content en.html document:
 
 Note: If the same content is being shown in all languages, you should also remove all other localized html documents (e.g. fr.html) if they exist.
 
-<h3>Add a utility to show edit buttons on the bottom of the wiki document:</h3>
+<h3>Add a utility to show edit buttons on the bottom of the wiki document (optional):</h3>
 At this point the wiki document should be showing in your module, however if you wish to edit this document you will need to search for the document, view it, and then edit it in the typical editting manner. An easier approach would be to show an edit button directly below the wiki document so that logged-in users can easily edit the document. 
 
 To add this edit functionality, an existing utilities.json document needs to be updated to include the "selectDocumentOnModuleIntroduction" utility as shown below. Copy the four lines relating to the utilityType (including the curly brackets), and replace the docId with the same wiki document id used in the step above.
@@ -692,13 +719,13 @@ To add this edit functionality, an existing utilities.json document needs to be 
 Sample module utilities.json document:
 ```json
 [
-...
         {
                 "utilityType": "selectDocumentOnModuleIntroduction"
                 ,"docId": "123456789"
         }
 ]
 ```
+Note: If no utilities.json file exists in the atlas, you can create a new utilities.json file in the nunaliit_module directory, and copy the entire sample code above into the file.
 ___
 
 <h2 id="update_default_module">Update Default Atlas Module</h2>
