@@ -648,7 +648,7 @@ To enable wheel zoom on the map simply add the follwing line to your map.json fi
 ```
 ___
 
-<h2 id="setting_up_a_wiki_doc_module">Setting up a wiki document module:</h2>
+<h2 id="setting_up_a_wiki_doc_module">Setting Up a Wiki Document Module:</h2>
 
 Often atlases include a module solely for sharing information on a project, whether this is an overview of the project, details about partners, or contact information. Although you could simply add content directly to the module’s introduction content page(s) found within the module. Often a better option is to display this content in a wiki document. Wiki documents are easier to edit through the browser, and offer a simpler markup compared to HTML which has a built in help document in the atlas. 
 
@@ -663,12 +663,12 @@ module name (e.g. module.demo)/<br/>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;└── en.html (or other localized html documents, e.g. fr.html)<br/>
 
 <h3>Expand the side panel to the full screen width:</h3>
-The first step in setting up a wiki document module, is to remove either the map.json or canvas.json from the module’s nunaliit_module directory. Doing so will free up this portion of the screen to be used by the wiki document. 
+The first step in setting up a wiki document module, is to remove either the map.json or canvas.json from the module’s nunaliit_module directory. Doing so will free up this portion of the screen to be used by the wiki document.<br/>
 
 Note: If you don’t want to remove the map or canvas from the module, then you can skip this step.
 
 <h3>Create a wiki document:</h3>
-If you have a document already created which you wish to display, you can skip this step. Otherwise you will need to create a document as you typically would, which contains a textarea field which is wiki-transformed.
+If you have a document already created which you wish to display, you can skip this step. Otherwise you will need to create a document as you typically would, which contains a textarea field which is wiki-transformed.<br/>
 
 Note: Typically a new wiki-document schema is created which usually contains only two fields; 1) a title text field for giving a brief for the wiki-document, and 2) a textarea field which has wiki-transformed. See sample schema definition below; 
 
