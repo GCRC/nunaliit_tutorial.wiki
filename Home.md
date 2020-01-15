@@ -966,6 +966,9 @@ To create a spatial document, the easiest method is through a map module. See th
 1. Make sure you're logged into the atlas
 2. Click the "Add or Edit a Map Feature" button in the top right corner of the map module.
 3. Five button should appear on the map window, which will allow you to pan the map (hand icon), make points (pencil icon), lines (line icon), polygons (polygon icon), or use a gazeteer service (Na icon) to create a spatial document. Note: if making a line or polygon, you need to double click on the map to complete the geometry.
+
+[[https://github.com/boikle/nunaliit_tutorial/blob/master/media/geometry_edit_tools.jpg]]
+
 4. Click on either the point, line, polygon, or gazeteer button, and create a point, line, or polygon on the map.
 5. Once you've made the spatial feature on the map, you should now see an empty document form on the right side which can be populated with information. Note: The form which appears is the first schema defined in the module's edit.json file in the newDocumentSchemaNames property.
 6. After filling in the details for the document, click the 'Save' button and you should now have a new spatial document in the database.
