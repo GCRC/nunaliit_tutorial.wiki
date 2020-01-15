@@ -958,35 +958,35 @@ You have now successfully replaced your default title text with a logo.
 ___
 
 <h1 id="creating_data">Creating Data:</h1>
-Nunaliit provides a number of ways to create data, which can be either spatial or non-spatial in nature.
+Nunaliit provides a number of ways to create data in your atlas, which can be either spatial or non-spatial.
 
 <h2 id="creating_spatial_data">Creating Spatial Documents:</h2>
 To create a spatial document, the easiest method is through a map module. See the steps below.
 
 1. Make sure you're logged into the atlas
 2. Click the "Add or Edit a Map Feature" button in the top right corner of the map module.
-3. Five button should appear on the map window, which will allow you to pan the map (hand icon), make points (pencil icon), lines (line icon), polygons (polygon icon), or use a gazeteer service (NA icon) to create a spatial document.
+3. Five button should appear on the map window, which will allow you to pan the map (hand icon), make points (pencil icon), lines (line icon), polygons (polygon icon), or use a gazeteer service (Na icon) to create a spatial document. Note: if making a line or polygon, you need to double click on the map to complete the geometry.
 4. Click on either the point, line, polygon, or gazeteer button, and create a point, line, or polygon on the map.
-5. Once you've made the spatial feature on the map, you should now see an empty document form on the right side which can be populated with information. Note: The form which appears is the default schema defined in the module's edit.json file.
-6. Lastly, when you’ve filled in the details for the document, click the 'Save' button and you should now have a new spatial document in the database.
+5. Once you've made the spatial feature on the map, you should now see an empty document form on the right side which can be populated with information. Note: The form which appears is the first schema defined in the module's edit.json file in the newDocumentSchemaNames property.
+6. After filling in the details for the document, click the 'Save' button and you should now have a new spatial document in the database.
 
 <h2 id="creating_nonspatial_documents">Creating Non-Spatial Documents:</h2>
-If you are creating non-spatial document with Nunaliit, you can do this easily in two different ways;  1) using the Create Document Widget, or 2) with the Data Browser Tool page. 
+If you're creating non-spatial documents with Nunaliit, you can do this easily in two different ways;  1) using the Create Document Widget, or 2) with the Data Browser Tool page. 
 
 <h3>Create Document Widget:</h3>
 Many atlas modules are built with a create document widget, typically shown as a "Create Document" link in the module tool-bar (next to the search icon). To use the Create Document Widget, follow these steps;
 
-1. Click the "Create Document" link.
-2. If more than one schema is listed in the module's edit.json newDocumentSchemaNames property, than a popup will appear where you can select from the list of schema. Otherwise the only schema will automatically open up.
+1. Click the "Create Document" link (may be called something else depending on the atlas).
+2. If more than one schema is listed in the module's edit.json newDocumentSchemaNames property, than a popup will appear where you can select from a list of schemas. Otherwise the only schema will automatically open up.
 3. Fill in the document form values for the schema document.
 4. Click the "Save" button.
 
 <h3>Data Browser Tool:</h3>
 If a Create Document Widget is not installed in a module, or the type of schema needed isn't available through the widget, you can use the Nunaliit Data Browser Tool. Follow these steps; 
 
-1. The Data Browser Tool can be accessed by going to the tool page at `<youratlasurl>/tools/browse.html`.
-2. On the Data Browser Tool page, and click the "New Document" button (top right side of tool page).
-3. Select the schema you wish to make a document for in the pop-up window.
+1. The Data Browser Tool can be accessed by going to the your tool page at `<youratlasurl>/tools/browse.html`.
+2. On the Data Browser Tool page, click the "New Document" button (top right side of tool page).
+3. A popup window will appear, where you can select the schema you wish to make a document for.
 4. Fill in the document form values for the schema document.
 5. Click the "Save" button.
 
@@ -995,8 +995,8 @@ If you have an existing document which is non-spatial, you can add spatial data 
 
 1. Search and select the document in an existing map module in your atlas.
 2. Edit the document by clicking the "Edit" button at the bottom of the document.
-3. The "Add or Edit a Map Feature" button in the top right corner of the map module should now be seen.
-4. Click the "Add or Edit a Map Feature"  button, and a point, line or polygon geometry using the steps listed in the Creating Spatial Documents section above.
+3. The geomerty tool buttons should automatically show on the map as they would if you clicked the "Add or Edit a Map Feature" button.
+4. Lastly create a geometry by adding a point, line or polygon using the steps listed in the Creating Spatial Documents section above.
 
 ___
 
