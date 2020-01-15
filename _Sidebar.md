@@ -17,5 +17,6 @@
 <li><a href="#create_navigation_bar">Create Navigation Bar</a></li>
 <li><a href="#update_atlas_title">Update Atlas Title</a></li>
 </ul></li>
+<li><a href="#creating_data">Creating Data</a></li>
 <li><a href="#importing_data">Importing Data</a></li>
 </ul>
