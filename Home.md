@@ -111,8 +111,10 @@ With a copy of Ubuntu downloaded, you will now create a virtual machine using th
 <code>echo "deb https://apache.bintray.com/couchdb-deb bionic main" | sudo tee -a /etc/apt/sources.list</code><br/>
 <code>curl -L https://couchdb.apache.org/repo/bintray-pubkey.asc | sudo apt-key add -</code><br/>
 <code>apt update</code><br/>
-<code>apt install -y couchdb</code><br/>
+<code>apt install -y couchdb=2.3.1~bionic</code><br/>
 <p> During the installation of couchdb you will be prompted for a few configurations. Select 'standalone', a bind address of '0.0.0.0', and lastly supply an admin password for couchdb (make sure to remember this password, since you will need it when you create Nunaliit atlases).
+
+<code>apt-mark hold couchdb</code><br/>
 
 <p>Lastly you will need to restart couchdb by typing the following command into the terminal</p>
 <code>systemctl restart couchdb</code>
