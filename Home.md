@@ -1271,7 +1271,7 @@ Thankfully Nunaliit has much of this logic developed with it's $n2.modelFilter.S
 })(jQuery,nunaliit2);
 ```
 
-Now that the custom code is added to nunaliit_custom.js and required modelCreate events are being processed. The next step is to use the custom filter in your model. In this case, both models.json code and widgets.json in a module need to be updated. Examples of both are shown below. Make sure to notice that in the models.json file, the model type used by the filter matches the model type in the handleModelEvents function above. Also notice that the source model id used by the widget matches the model id in the models.json. 
+Now that the custom filter code has been added to nunaliit_custom.js. The next step is to use the custom filter in your module. In this case, both models.json code and widgets.json in a module need to be updated/added. Examples of both are shown below. Notice that in the models.json file, the model type used by the filter matches the model type in the handleModelEvents function above. Also notice that the source model id used by the widget matches the model id in the models.json.
 
 **models.json:**
 ```json
