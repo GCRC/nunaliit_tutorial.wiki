@@ -1079,4 +1079,196 @@ QGIS is a leading GIS package which is freely available. For those working with 
 	<li>When importing large data-sets, it can be very taxing on the browser. Be prepared to be patient when verifying large quantities of data in the atlas.</li>
 	<li>Make sure to match the column names of your imported data with the field names used in the schema. This will allow the imported data to be viewed/edited more easily in the atlas.</li>
 </ul>
- 
+
+___
+
+<h1 id="extending_nunaliit">Extending Nunaliit to Create Custom Filters/Widgets</h1>
+
+Nunaliit has a lot of built in code, but often what is needed for a specific atlas is a variation of what is offered by generic Nunaliit. This portion of the tutorial will walk you through the process of extending an existing Nunaliit class to produce a custom filter (a very common requirement for atlases). Although you don't need to be an expect programmer to make your own custom filter, you should have a basic understanding of JavaScript, and object oriented programming to fully understand the following example. 
+
+<h3>Use Case:</h3>
+A client has an atlas which contains demo_project documents which contains a field called year, and the year field contains a string value representing the year. The client has requested a model driven filter so that they can filter their demo_project documents, based on year. 
+
+Thankfully Nunaliit has much of this logic developed with it's $n2.modelFilter.SelectableDocumentFilter class, however it will need to adapted for the use case of filtering demo_project documents by year values. Therefore the first step is to extend this existing Nunaliit filter class and customise it for this scenario. In the code sample below, I've included a modified nunaliit_custom.js file (located in the htdocs directory). Although much of the code should look familiar to you, portions of it are unique to this use case, including;
+
+1. Near the top of the code block, you should see a new custom filter class called 'CustomFilterByYear'. This includes all of the logic for the extend $n2.modelFilter.SelectableDocumentFilter class.
+2. After the CustomFilterByYear class code block, you should also see a handleModelEvents function which is new. This function contains the logic required for handling model events for specific model types. In our case, if the modelType 'filterProjectsByYear' is encountered than the a new CustomFilterByYear object is instantiated.
+3. The last new piece of code, is near the bottom of the code block, in the window.nunaliit_custom.configuration. Inside this function, you will see `dispatchService.register('demo', 'modelCreate', handleModelEvents);` which registers the handleModelEvents function when modelCreate events occur. 
+
+```javascript
+;(function($,$n2) {
+
+	if (typeof(window.nunaliit_custom) === 'undefined') {
+		window.nunaliit_custom = {};
+	}
+
+	// Custom year filter which extends the Nunaliit
+	// $n2.modelFilter.SelectableDocumentFilter Class.
+	//
+	// This class creates a custom model filter by taking in a collection of
+	// documents from a source model, and the source model contains documents
+	// which have the following structure;
+	// {
+	// 		...
+	// 		demo_project: {
+	// 			name: <name-of-project>,
+	//			year: <year-of-project>
+	// 		}
+	// 		...
+	// }
+	//
+	var CustomFilterByYear = $n2.Class('CustomFilterByYear', $n2.modelFilter.SelectableDocumentFilter, {
+		dispatchService: null,
+
+		researchPrjDocsById: null,
+
+		initialize: function(opts_) {
+			var opts = $n2.extend({
+				modelId: null
+				,sourceModelId: null
+				,dispatchService: null
+			},opts_);
+
+			this.disabled = opts.dispatchService;
+			this.researchPrjDocsById = {};
+
+			$n2.modelFilter.SelectableDocumentFilter.prototype.initialize.call(this,opts);
+
+			$n2.log('CustomFilterByYear', this);
+		},
+
+		/*
+		 * Computes the available choices used by filter.
+		 * Specifically it creates a list of available filter choices based on
+		 * the year key in the project object contained in each document.
+		 * @param {array} docs - An array of nunaliit documents
+		 * @param callbackFn - Callback function
+		 */
+		_computeAvailableChoicesFromDocs: function(docs, callbackFn) {
+			var uniqueYears;
+			var years = {};
+			var availableChoices = [];
+
+			// Get a collection of unique year values.
+			docs.forEach(function(doc) {
+				if (doc && doc.demo_project
+					&& doc.demo_project.year) {
+					years[doc.demo_project.year] = 0;
+				}
+			});
+
+			// Generate availableChoices array based on the collection of years
+			uniqueYears = Object.keys(years);
+			uniqueYears.forEach(function(year) {
+				availableChoices.push({
+					id: year,
+					label: year
+				});
+			});
+
+			// Sort the availableChoices array
+			availableChoices.sort(function(a,b) {
+				if (a.label < b.label) {
+					return -1;
+				}
+
+				if (a.label > b.label) {
+					return 1;
+				}
+
+				return 0;
+			});
+
+			this.currentCallback = callbackFn;
+			callbackFn(availableChoices);
+
+			return null;
+		},
+
+		// Filter documents in source model based on the selected choice.
+		_isDocVisible: function(doc, selectedChoiceIdMap, allSelected) {
+			var docYear;
+
+			if (doc && doc.demo_project) {
+				// If the filter option allSelected is select in the widget
+				// then all documents in the source model pass through the
+				// filter. Otherwise each document needs to be checked to see
+				// if its filters based on its contents.
+				if (allSelected) {
+					return true;
+
+				} else if (doc.demo_project.year) {
+					docYear = doc.demo_project.year;
+					if (selectedChoiceIdMap[docYear]) {
+						return true;
+					}
+				}
+
+				return false;
+			}
+
+			// All other docs in the source model, let them through the filter
+			return true;
+		}
+	});
+
+
+	// Handle create model events for different model types
+	function handleModelEvents(m, addr, dispatcher) {
+		var options, objKeys, value;
+		if (m.type === 'modelCreate') {
+			if (m.modelType === 'filterProjectsByYear') {
+				options = {};
+
+				if (m.modelOptions) {
+					objKeys = Object.keys(m.modelOptions);
+					objKeys.forEach(function(key) {
+						value = m.modelOptions[key];
+						options[key] = value;
+					});
+				}
+
+				options.modelId = m.modelId;
+
+				if (m && m.config) {
+					options.atlasDesign = m.config.atlasDesign;
+
+					if (m.config.directory) {
+						options.dispatchService = m.config.directory.dispatchService;
+					}
+				}
+
+				m.model = new CustomFilterByYear(options);
+				m.created = true;
+			}
+		}
+	}
+
+	// This is a custom function that can be installed and give opportunity
+	// for an atlas to configure certain components before modules are displayed
+	window.nunaliit_custom.configuration = function(config, callback) {
+		var dispatchService;
+
+		config.directory.showService.options.preprocessDocument = function(doc) {
+			return doc;
+		};
+
+		// Dispatch service
+		if (config.directory.dispatchService) {
+			dispatchService = config.directory.dispatchService;
+
+			// Handler called when atlas starts
+			dispatchService.register('demo', 'start', function(m) {});
+
+			// Handler called when the module content is loaded
+			dispatchService.register('demo', 'loadedModuleContent', function(m) {});
+
+			// Handler called when model events occur
+			dispatchService.register('demo', 'modelCreate', handleModelEvents);
+		}
+
+		callback();
+	};
+
+})(jQuery,nunaliit2);
+```
