@@ -1316,3 +1316,5 @@ Now that the custom code is added to nunaliit_custom.js and required modelCreate
 	}
 ]
 ```
+
+At this point you should have a functioning custom filter working in a nunaliit module. If you run into problems, common issues include; the model used by your filter isn't set up properly (e.g. model selection uses a schema name which is incorrect), or the modelId and modelType values don't match between the various parts of your code, or there is a error in your custom code. 
