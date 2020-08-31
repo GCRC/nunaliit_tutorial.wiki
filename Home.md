@@ -1316,3 +1316,23 @@ Now that the custom filter code has been added to nunaliit_custom.js. The next s
 ```
 
 At this point you should have a functioning custom filter working in a nunaliit module. If you run into problems, common issues include; the model used by your filter isn't set up properly (e.g. model selection uses a schema name which is incorrect), or the modelId and modelType values don't match between the various parts of your code, or there is a error in your custom code. 
+
+___
+
+<h1 id="debugging_nunaliit">Debugging Nunaliit</h1>
+
+When developing/fixing code for Nunaliit, you will often need to debug the code. 
+
+Accessing the debug version of Nunaliit:
+The majority of Nunaliit is written in JavaScript, and consequently you will often need to debug this code through the browser. By default, Nunaliit is loaded in the browser as a single merged file containing the entire framework. This merging of code, offers performance improvements, but also makes debugging harder. 
+
+To load a non-merged version of Nunaliit, you can update the script tag which loads Nunaliit to the debug version in the index.html located in the htdocs directory.
+
+Script Tag of Non-Debug Nunaliit:
+`<script type="text/javascript" src="nunaliit2/nunaliit2.js"></script>`
+
+Script Tag with Debug Nunaliit:
+`<script type="text/javascript" src="nunaliit2/nunaliit2-debug.js"></script>`
+
+Following this update, you should now see a list of all of the nunaliit modules inside the nunaliit2 folder in your browser’s debug tool. 
+
