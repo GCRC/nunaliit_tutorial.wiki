@@ -1345,5 +1345,10 @@ One of the power features of Nunaliit, is it's dispatcher system, which aids in 
 
 1. Inspect the nunaliit atlas to open up the debug tools
 2. Under the Console tab, you should see an `nunaliit configuration` object being console logged to the console.
-3. Inside `nunaliit configuration` you will see a `directory` -> `dispatchService` which contains options for logging which are set to false.
+3. Inside `nunaliit configuration` -> `directory` -> `dispatchService` which contains options for logging which are set to false.
 4. Update the dispatchService options; `logging` and `loggingIncludesMessage` both to true and the console should now output dispatch messages to the console, for events its processing.
+
+**Accessing the Model Browser Widget as an Nunaliit Advance User:**
+
+Nunaliit provides a model browser widget which allows the user to inspect the module's models through the browser. This can be a helpful tool when reviewing the changes to the model. To access this widget you will need to be an advance user. Advance users can be defined in the couchDb user documents, or you can simple add the css class `nunaliit_user_advanced` to the body element. If module uses models, a `models` link should apper in the footer (bottom right corner of screen), which when clicked will open up the model browser widget.
+
