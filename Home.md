@@ -1339,6 +1339,11 @@ Script Tag with Debug Nunaliit:
 
 Following this update to the index.html, you should now see a list of all of the nunaliit modules inside the *nunaliit2* folder in your browser’s debug tool (Source tab in Chrome, Debugger tab in Firefox).
 
-**Working with the dispatcher in the browser:**
+**Logging the dispatcher in the browser:**
 
+One of the power features of Nunaliit, is it's dispatcher system, which aids in the communication between different parts of the framework. If you want to log the dispatcher events, this can be done through the Chrome browser, by doing the following;
 
+1. Inspect the nunaliit atlas to open up the debug tools
+2. Under the Console tab, you should see an `nunaliit configuration` object being console logged to the console.
+3. Inside `nunaliit configuration` you will see a `directory` -> `dispatchService` which contains options for logging which are set to false.
+4. Update the dispatchService options; `logging` and `loggingIncludesMessage` both to true and the console should now output dispatch messages to the console, for events its processing.
