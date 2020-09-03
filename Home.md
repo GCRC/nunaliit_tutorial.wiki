@@ -1080,6 +1080,119 @@ QGIS is a leading GIS package which is freely available. For those working with 
 	<li>Make sure to match the column names of your imported data with the field names used in the schema. This will allow the imported data to be viewed/edited more easily in the atlas.</li>
 </ul>
 
+---
+
+<h1 id="addjrslideshow">Add a full width slide show to the atlas:</h1>
+Nunaliit is bundled with an external slide show library called jr slide show which can be used to add a slide show/carousel to your atlas (e.g. the welcome page of an atlas often have a slide show). To use the jr slide show you need to perform the following steps to enable it in an atlas:
+
+1. Add the following reference to the external library to the bottom of the `htdocs/index.html`. `<script type="text/javascript" src="js-external/js/jr_slideshow.js"></script>`
+2. Register the slide show to the start dispatch event in the window.nunaliit_custom.configuration function, often found near the bottom of the `htdocs/nunaliit_custom.js` file .
+```javascript
+window.nunaliit_custom.configuration = function(config, callback) {
+...
+	if (config.directory.dispatchService) {
+		var dispatchService = config.directory.dispatchService;
+		dispatchService.register(‘demo’,'start',function(m) {
+			if (typeof window.slideSwitch === 'function') {
+				window.slideSwitch();
+				setInterval(window.slideSwitch, 10000);
+			}
+		});
+	}
+	...
+	callback();
+}
+```
+3. Add the following jr slide show html code to the module’s introduction html document. Note: You will need to update the example below for each slide with the correct reference for each image file, slide title, and slide description.
+```html
+	<div id="jr_slideshow">
+		<div class="jr_slideshow_container" style="opacity: 0;">
+			<div class="jr_slideshow_slide" style="background-image:url('./images/slide1.jpg')">
+				<div class="jr_slideshow_slidetext">
+					<h1>Slide 1 title</h1>
+					<p>Slide 1 description</p>
+				</div>
+			</div>
+		</div>
+		<div class="jr_slideshow_container" style="opacity: 0;">
+			<div class="jr_slideshow_slide" style="background-image:url('./images/slide2.jpg')">
+				<div class="jr_slideshow_slidetext">
+					<h1>Slide 2 title</h1>
+					<p>Slide 2 description</p>
+				</div>
+			</div>
+		</div>
+		<div class="active jr_slideshow_container" style="opacity: 1;">
+			<div class="jr_slideshow_slide" style="background-image:url('./images/slide3.jpg')">
+				<div class="jr_slideshow_slidetext">
+					<h1>Slide 3 title</h1>
+					<p>Slide 3 description</p>
+				</div>
+			</div>
+		</div>
+	</div>
+```
+
+4. Lastly the following style rules should be added to the `htdocs/atlas.css` file for a full width slide show in an atlas. Note: Make sure to update the module div class name (`<module-name>`) to match the module name that the jr slide show is being installed on.
+```css
+/* -------------------- Style Rules for JR Slide Show ------------------ */
+.nunaliit_module_module_<module-name> #jr_slideshow {
+	height: 800px;
+}
+
+.nunaliit_module_module_<module-name> #jr_slideshow .jr_slideshow_container:not(.active):not(.last-active) {
+	top:unset;
+	right:unset;
+	background-color: unset;
+	background-image: unset;
+	border:unset;
+	padding:0px;
+	position:absolute;
+	z-index: 0;
+	display: block;
+}
+
+.nunaliit_module_module_<module-name> #jr_slideshow .jr_slideshow_container .jr_slideshow_slide {
+	position: absolute;
+   	width: 100%;
+   	height: 600px;
+   	background-color: #000000;
+	background-position: center;
+	background-repeat: no-repeat;
+	background-size: cover;
+}
+
+.nunaliit_module_module_<module-name> #jr_slideshow .jr_slideshow_slide .jr_slideshow_slidetext {
+	position: absolute;
+	top: 20px;
+	right: 20px;
+	width: 20%;
+	min-width: 300px;
+	background-color: rgba(255,255,255,0.8);
+	padding: 20px;
+	border-radius: 2px;
+	z-index:2;
+}
+
+.nunaliit_module_module_<module-name> #jr_slideshow .jr_slideshow_slide .jr_slideshow_slidetext p {
+	padding-top: 7px;
+}
+
+.nunaliit_module_module_<module-name> #main {
+	padding: 15px 40px 15px 40px;
+}
+
+.nunaliit_module_module_<module-name> .n2_content_text,
+.nunaliit_module_module_<module-name> .n2ModuleIntro {
+	padding:0px !important;
+}
+
+.nunaliit_module_module_<module-name> div#overview_content {
+    margin: 10px;
+}
+```
+5. (Optional) If you want the slide show to fill the full width of the screen (not just the side panel), you will need to make sure the module doesn’t use either a map or canvas by deleting either the map.json or canvas.json file from that module.
+
 ___
 
 <h1 id="extending_nunaliit">Extending Nunaliit to Create Custom Filters/Widgets</h1>
