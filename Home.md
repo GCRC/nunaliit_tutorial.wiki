@@ -1091,7 +1091,7 @@ The following example describes the process of inserting an existing media docum
 
 <h3>Steps to insert a view of a media document using the show service:</h3>
 
-1. Search for the media document you want to show in the side panel, and open up the tree view for the document (note: you may need to be logged-in to view the tree view of the document). Inside the tree view, copy the document id from the `_id` key, and the media attachment name which can be found in the `nunaliit_attachments.files.yourfilename.originalName`. E.g. id = a84a476c370b1d51ab94c8ee7700ae0f, attachment file name = test.jpg.
+1. Search for the media document you want to show in the side panel, and open up the tree view for the document (note: you may need to be logged-in to view the tree view of the document). Inside the tree view, copy the document id from the `_id` key, and the media attachment name which can be found in the `nunaliit_attachments.files.<filename>.originalName`. E.g. id = a84a476c370b1d51ab94c8ee7700ae0f, attachment file name = test.jpg.
 2. Inside a module html page, edit it to include a new HTML element which has the show service media view class (`n2s_insertMediaView`), and the required `nunaliit-document` and `nunaliit-attachment` attributes. Note: different attributes are needed for different show service classes, so check the wiki documentation for the requirements for each show service class.
 ```html
 <div class="n2s_insertMediaView" nunaliit-document="a84a476c370b1d51ab94c8ee7700ae0f" nunaliit-attachment="test.jpg"></div>
