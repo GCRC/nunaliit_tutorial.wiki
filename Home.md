@@ -1086,10 +1086,11 @@ Nunaliit’s show service provides the functionality to convert/update HTML cont
 
 To use a show service you need to associate a HTML element with a show service class (see available classes in wiki document linked above), provide the required Nunaliit attribute(s) to the element used by the specified show service, and in some cases you make need to manunally invoke the show service on that element. 
 
-<h3>A simple show service example:</h3>
+<h2>A simple show service example:</h2>
 The following example describes the process of inserting an existing media document into a module’s side panel. This is a simple example but demonstrates how show service classes are used, and how to add required attributes to a HTML element. 
 
-<h4>Steps to insert a view of a media document using the show service:</h4>
+<h3>Steps to insert a view of a media document using the show service:</h3>
+
 1. Search for the media document you want to show in the side panel, and open up the tree view for the document (note: you may need to be logged-in to view the tree view of the document). Inside the tree view, copy the document id from the `_id` key, and the media attachment name which can be found in the `nunaliit_attachments.files.yourfilename.originalName`. E.g. id = a84a476c370b1d51ab94c8ee7700ae0f, attachment file name = test.jpg.
 2. Inside a module html page, edit it to include a new HTML element which has the show service media view class (`n2s_insertMediaView`), and the required `nunaliit-document` and `nunaliit-attachment` attributes. Note: different attributes are needed for different show service classes, so check the wiki documentation for the requirements for each show service class.
 ```html
