@@ -1096,7 +1096,7 @@ The following example describes the process of inserting an existing media docum
 ```html
 <div class="n2s_insertMediaView" nunaliit-document="a84a476c370b1d51ab94c8ee7700ae0f" nunaliit-attachment="test.jpg"></div>
 ```
-3. Open/refresh your browser, look at this module page you’ve changed, and you should see a thumbnail of media document you searched for in Step 1 which you can click on to open the document. Note: In some cases (for example if the HTML content is being added with JavaScript), you will need to manually invoke the show service to update the element which is described in the wiki linked above.
+3. Open/refresh the module page you’ve changed in a browser, and you should see a thumbnail of the media document you searched for in Step 1 which you can now click on to open the document. Note: In some cases (for example if the HTML content is being added with JavaScript), you will need to manually invoke the show service to update the element which is described in the wiki linked above.
 
 ---
 
