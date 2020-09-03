@@ -1081,8 +1081,26 @@ QGIS is a leading GIS package which is freely available. For those working with 
 </ul>
 
 ---
+<h1 id="nunaliit_show_service">Working with the Nunaliit Show Service:</h1>
+Nunaliit’s show service provides the functionality to convert/update HTML content based on a show service class name and attribute(s) associated with a context HTML element. The following section will provide a simple example of how to use the show service in an HTML document. For more complete details on the show service, the [official wiki](https://github.com/GCRC/nunaliit/wiki/Nunaliit-Documentation-for-Atlas-Builders#atlas_content_show_service) has a full description of what the show service is and provides a full listing of existing show service classes.
 
-<h1 id="addjrslideshow">Add a full width slide show to the atlas:</h1>
+To use a show service you need to associate a HTML element with a show service class (see available classes in wiki document linked above), provide the required Nunaliit attribute(s) to the element used by the specified show service, and in some cases you make need to manunally invoke the show service on that element. 
+
+<h3>A simple show service example:</h3>
+The following example describes the process of inserting an existing media document into a module’s side panel. This is a simple example but demonstrates how show service classes are used, and how to add required attributes to a HTML element. 
+
+**Steps to insert a view of a media document using the show service:**
+
+1. Search for the media document you want to show in the side panel, and open up the tree view for the document (note: you may need to be logged-in to view the tree view of the document). Inside the tree view, copy the document id from the `_id` key, and the media attachment name which can be found in the `nunaliit_attachments.files.<file-name>.originalName`. E.g. id = a84a476c370b1d51ab94c8ee7700ae0f, file attachment name = test.jpg.
+2. Inside a module html page, edit it to include a new HTML element which has the show service media view class (`n2s_insertMediaView`), and the required `nunaliit-document` and `nunaliit-attachment` attributes. Note: different attributes are needed for different show service classes, so check the wiki documentation for the requirements for each show service class.
+```html
+<div class="n2s_insertMediaView" nunaliit-document="a84a476c370b1d51ab94c8ee7700ae0f" nunaliit-attachment="test.jpg"></div>
+```
+3. Open/refresh your browser, look at this module page you’ve changed, and you should see a thumbnail of media document you searched for in Step 1 which you can click on to open the document. Note: In some cases (for example if the HTML content is being added with JavaScript), you will need to manually invoke the show service to update the element which is described in the wiki linked above.
+
+---
+
+<h1 id="add_jr_slide_show">Add a full width slide show to the atlas:</h1>
 Nunaliit is bundled with an external slide show library called jr slide show which can be used to add a slide show/carousel to your atlas (e.g. the welcome page of an atlas often have a slide show). To use the jr slide show you need to perform the following steps to enable it in an atlas:
 
 1. Add the following reference to the external library to the bottom of the `htdocs/index.html`. `<script type="text/javascript" src="js-external/js/jr_slideshow.js"></script>`
