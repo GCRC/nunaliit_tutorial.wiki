@@ -1089,6 +1089,7 @@ To use a show service you need to associate a HTML element with a show service c
 <h3>A simple show service example:</h3>
 The following example describes the process of inserting an existing media document into a module’s side panel. This is a simple example but demonstrates how show service classes are used, and how to add required attributes to a HTML element. 
 
+
 **Steps to insert a view of a media document using the show service:**
 
 1. Search for the media document you want to show in the side panel, and open up the tree view for the document (note: you may need to be logged-in to view the tree view of the document). Inside the tree view, copy the document id from the `_id` key, and the media attachment name which can be found in the `nunaliit_attachments.files.<file-name>.originalName`. E.g. id = a84a476c370b1d51ab94c8ee7700ae0f, file attachment name = test.jpg.
