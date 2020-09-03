@@ -1082,7 +1082,7 @@ QGIS is a leading GIS package which is freely available. For those working with 
 
 ---
 <h1 id="nunaliit_show_service">Working with the Nunaliit Show Service:</h1>
-Nunaliit’s show service provides the functionality to convert/update HTML content based on a show service class name and attribute(s) associated with a context HTML element. The following section will provide a simple example of how to use the show service in an HTML document. For more complete details on the show service, the [official wiki](https://github.com/GCRC/nunaliit/wiki/Nunaliit-Documentation-for-Atlas-Builders#atlas_content_show_service) has a full description of what the show service is and provides a full listing of existing show service classes.
+Nunaliit’s show service provides the functionality to convert/update HTML content based on a show service class name and attribute(s) associated with a context HTML element. The following section will provide a simple example of how to use the show service in an HTML document. For more complete details on the show service, the <a href="https://github.com/GCRC/nunaliit/wiki/Nunaliit-Documentation-for-Atlas-Builders#atlas_content_show_service">official wiki</a> has a full description of what the show service is and provides a full listing of existing show service classes.
 
 To use a show service you need to associate a HTML element with a show service class (see available classes in wiki document linked above), provide the required Nunaliit attribute(s) to the element used by the specified show service, and in some cases you make need to manunally invoke the show service on that element. 
 
