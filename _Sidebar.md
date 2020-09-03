@@ -19,6 +19,7 @@
 </ul></li>
 <li><a href="#creating_data">Creating Data</a></li>
 <li><a href="#importing_data">Importing Data</a></li>
+<li><a href="#addjrslideshow">Add a full width slide show</a></li>
 <li><a href="#extending_nunaliit">Extending Nunaliit Codebase</a></li>
 <li><a href="#debugging_nunaliit">Debugging Nunaliit</a></li>
 </ul>
