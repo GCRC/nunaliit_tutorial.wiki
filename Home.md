@@ -1118,10 +1118,9 @@ Although nunaliit documents can be manually modified on a document by document b
 5. Select 'JavaScript Replace' as the drop down option, click 'OK' button.
 6. Add JavaScript to text window to transform your documents and click 'OK' button. (see examples below of transformation scripts).
 
-<h3 id="data_modification_example_update_schema_field_name">Example - Update a schema field name:</h3>
+<h3 id="data_modification_example_update_schema_field_name">Example - Update the name of schema field:</h3>
 
 ```javascript
-
 function(doc, onTransformedFn, onSkippedFn) {
      var updateRequired = false;
      var schemaName = 'schema_name';
@@ -1148,10 +1147,9 @@ function(doc, onTransformedFn, onSkippedFn) {
 
 ```
 
-<h3 id="data_modification_example_update_schema_name">Example - Update a schema name:</h3>
+<h3 id="data_modification_example_update_schema_name">Example - Update the name of a schema:</h3>
 
 ```javascript
-
 function(doc, onTransformedFn, onSkippedFn) {
      var updateRequired = false;
      var oldSchemaName = 'old_schema_name';
