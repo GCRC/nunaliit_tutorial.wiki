@@ -1236,7 +1236,8 @@ function(doc, onTransformedFn, onSkippedFn){
                 //Push id values into arrays if this hasn't been encountered yet
                 for (var i = 0; i < rows.length; i += 1) {
                     var doc = rows[i].doc;
-                    if (doc.myatlas_species.id
+                    if (doc._id
+                        && doc.myatlas_species
                         && doc.myatlas_species.name) {
                         var species_doc = {
                             "doc_id": doc._id,
