@@ -1103,7 +1103,15 @@ QGIS is a leading GIS package which is freely available. For those working with 
 	<li>Make sure to match the column names of your imported data with the field names used in the schema. This will allow the imported data to be viewed/edited more easily in the atlas.</li>
 </ul>
 
----
+___
+
+<h1 id="doc_modification">Modifying Data with the Doc Modification Tool:</h1>
+
+
+
+
+___
+
 <h1 id="nunaliit_show_service">Working with the Nunaliit Show Service:</h1>
 Nunaliit’s show service provides the functionality to convert/update HTML content based on a show service class name and attribute(s) associated with a context HTML element. The following section will provide a simple example of how to use the show service in an HTML document. For more complete details on the show service, the <a href="https://github.com/GCRC/nunaliit/wiki/Nunaliit-Documentation-for-Atlas-Builders#atlas_content_show_service">official wiki</a> has a full description of what the show service is and provides a full listing of existing show service classes.
 
@@ -1121,7 +1129,7 @@ The following example describes the process of inserting an existing media docum
 ```
 3. Open/refresh the module page you’ve changed in a browser, and you should see a thumbnail of the media document you searched for in Step 1 which you can now click on to open the document. Note: In some cases (for example if the HTML content is being added with JavaScript), you will need to manually invoke the show service to update the element which is described in the wiki linked above using the show service function fixElementAndChildren.
 
----
+___
 
 <h1 id="add_jr_slide_show">Add a full width slide show to the atlas:</h1>
 Nunaliit is bundled with an external slide show library called jr slide show which can be used to add a slide show/carousel to your atlas (e.g. the welcome page of an atlas often have a slide show). To use the jr slide show you need to perform the following steps to enable it in an atlas:
