@@ -29,6 +29,7 @@
 <li><a href="#data_modification_example_update_schema_field_name">Example - Update the name of schema field</a></li>
 <li><a href="#data_modification_example_update_schema_name">Example - Update the name of a schema</a></li>
 <li><a href="#data_modification_example_add_layer_to_schema_docs">Example - Add layer to schema docs</a></li>
+<li><a href="#data_modification_example_query_other_schema_and_update_doc">Example - Query other schema and update doc</a></li>
 </ul></li>
 <li><a href="#nunaliit_show_service">Working with the Nunaliit Show Service</a></li>
 <li><a href="#add_jr_slide_show">Add a full width slide show</a></li>
