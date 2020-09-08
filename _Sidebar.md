@@ -23,9 +23,8 @@
 <li><a href="#creating_data">Creating Data</a></li>
 <li><a href="#importing_data">Importing Data</a></li>
 <li><a href="#data_modification">Modifying Data with the Data Modification Tool</a></li><br/><ul>
-<li><a href="data_modification_steps">Steps to process documents with JavaScript:</a></li>
-<li><a href="data_modification_example_update_schema_field_name">Example - Update a schema field name:</a></li>
-<li><a href=""></a></li>
+<li><a href="#data_modification_steps">Steps to process documents with JavaScript:</a></li>
+<li><a href="#data_modification_example_update_schema_field_name">Example - Update a schema field name:</a></li>
 </ul></li>
 <li><a href="#nunaliit_show_service">Working with the Nunaliit Show Service</a></li>
 <li><a href="#add_jr_slide_show">Add a full width slide show</a></li>
