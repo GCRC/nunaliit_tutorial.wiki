@@ -22,7 +22,7 @@
 </ul></li>
 <li><a href="#creating_data">Creating Data</a></li>
 <li><a href="#importing_data">Importing Data</a></li>
-<li><a href="#data_modification">Modifying Data with the Data Modification Tool</a></li><br/><ul>
+<li><a href="#data_modification">Modifying Data with the Data Modification Tool</a></li><ul>
 <li><a href="#data_modification_steps">Steps to process documents with JavaScript:</a></li>
 <li><a href="#data_modification_example_update_schema_field_name">Example - Update a schema field name:</a></li>
 </ul></li>
