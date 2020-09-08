@@ -5,7 +5,7 @@
 <li><a href="#create_a_schema">Create a Schema</a><br/></li>
 </ul></li>
 <li><a href="#atlases">Atlases</a><br/><ul>
-<li><a href="#add_language">Add language</a><br/></li>
+<li><a href="#add_language">Add a language</a><br/></li>
 </ul></li>
 <li><a href="#module">Modules</a><br/><ul>
 <li><a href="#create_a_module">Create a Module</a><br/></li>
