@@ -1267,7 +1267,7 @@ function(doc, onTransformedFn, onSkippedFn){
      
         if (doc && doc.myatlas_observation && doc.myatlas_observation.species ) {
             for (var i = 0; i < window.speciesDocs.length; i += 1) {
-                if (doc.myatlas_observation.species === window.speciesDocs[i].name) {          			
+                if (doc.myatlas_observation.species === window.speciesDocs[i].species_name) {          			
                     var species_reference = {
                         "nunaliit_type": "reference",
                         "doc": window.speciesDocs[i].doc_id
