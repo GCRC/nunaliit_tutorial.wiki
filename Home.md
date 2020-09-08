@@ -470,6 +470,11 @@ Using the add-schema and update-schema tools allows for quick creation and updat
 
 ___
 
+<h1 id="atlases">Atlases</h1>
+<h2 id="add_language">Add a language</h2>
+
+___
+
 <h1 id="module">Modules</h1>
 <h2 id="create_a_module">Create a module</h2>
 
