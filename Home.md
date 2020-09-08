@@ -473,6 +473,24 @@ ___
 <h1 id="atlases">Atlases</h1>
 <h2 id="add_language">Add a language</h2>
 
+Nunaliit atlases offers the language choices English and French for viewing the atlas content. However you can add new language choices to the atlas by creating a language definition object and adding it to the language service in the window function found in the `htdocs/nunaliit_custom.js`.
+
+The language definition object should include a <a href="https://www.w3schools.com/tags/ref_language_codes.asp">language code</a> and the name you want to show in the language picker widget drop down list.
+
+Example:
+
+```javascript
+window.nunaliit_custom.configuration = function(config, callback) {
+
+    var farsiDef = {
+        code: 'fa',
+        name: 'فارسی'
+    };
+
+    config.directory.languageService.addLanguage(farsiDef);
+...
+}
+```
 ___
 
 <h1 id="module">Modules</h1>
