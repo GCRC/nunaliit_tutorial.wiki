@@ -1243,21 +1243,21 @@ function(doc, onTransformedFn, onSkippedFn){
                         "species_name": doc.myatlas_species.name
                     };
 
-                    window.species.push(species_doc);
+                    window.speciesDocs.push(species_doc);
                 }
             }
 
-            if (window.species) {
+            if (window.speciesDocs) {
                 updateObservationDocs();
             }
         }
-        ,onError: function(errorMsg){
+        ,onError: function(errorMsg) {
             throw 'Error retrieving relation data';
         }
     });
 }
     
-if (window.species) {
+if (window.speciesDocs) {
     updateObservationDocs();
 }
     
@@ -1265,8 +1265,8 @@ function updateObservationDocs() {
     var updateRequired = false;
      
     if (doc && doc.myatlas_observation && doc.myatlas_observation.species ) {
-        for (var i = 0; i < window.species.length; i += 1) {
-            if (doc.myatlas_observation.species === window.species[i].name)) {          			
+        for (var i = 0; i < window.speciesDocs.length; i += 1) {
+            if (doc.myatlas_observation.species === window.speciesDocs[i].name) {          			
                 var species_reference = {
                     "nunaliit_type": "reference",
                     "doc": window.species[i].doc_id
