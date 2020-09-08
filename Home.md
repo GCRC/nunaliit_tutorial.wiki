@@ -1181,7 +1181,7 @@ function(doc, onTransformedFn, onSkippedFn) {
 
 ```
 
-<h3 id="data_modification_example_add_layer_to_schema_docs">Example - Add layer to schema docs:</h3>
+<h3 id="data_modification_example_add_layer_to_schema_docs">Example - Add a layer to a schema docs:</h3>
 
 ```javascript
 // Steps to use script:
@@ -1214,6 +1214,77 @@ function(doc, onTransformedFn, onSkippedFn) {
 }
 ```
 
+<h3 id="data_modification_example_query_other_schema_and_update_doc">Example - Query other schema and update doc:</h3>
+
+```javascript
+// Example Data Modification Script which queries all myatlas_species documents
+// and creates references to myatlas_species documents in myatlas_observation
+// documents which have matching species name.
+function(doc, onTransformedFn, onSkippedFn){
+    // Collect all species data
+    if (!window.species) {
+    atlasDesign.queryView({
+        viewName: 'nunaliit-schema'
+        ,startkey: 'myatlas_species'
+        ,endkey: 'myatlas_species'
+        ,include_docs: true
+        ,onSuccess: function(rows) {
+
+            //Define empty array for storing relation data
+            window.speciesDocs = [];
+
+            //Push id values into arrays if this hasn't been encountered yet
+            for (var i = 0; i < rows.length; i += 1) {
+                var doc = rows[i].doc;
+                if (doc.myatlas_species.id
+                    && doc.myatlas_species.name) {
+                    var species_doc = {
+                        "doc_id": doc._id,
+                        "species_name": doc.myatlas_species.name
+                    };
+
+                    window.species.push(species_doc);
+                }
+            }
+
+            if (window.species) {
+                updateObservationDocs();
+            }
+        }
+        ,onError: function(errorMsg){
+            throw 'Error retrieving relation data';
+        }
+    });
+}
+    
+if (window.species) {
+    updateObservationDocs();
+}
+    
+function updateObservationDocs() {
+    var updateRequired = false;
+     
+    if (doc && doc.myatlas_observation && doc.myatlas_observation.species ) {
+        for (var i = 0; i < window.species.length; i += 1) {
+            if (doc.myatlas_observation.species === window.species[i].name)) {          			
+                var species_reference = {
+                    "nunaliit_type": "reference",
+                    "doc": window.species[i].doc_id
+                };
+            			
+                doc.myatlas_observation.species_ref = species_reference;        				
+                updateRequired = true;
+            }        		
+        }
+    }
+            
+    if (updateRequired) {
+        onTransformedFn();
+    } else {
+        onSkippedFn();
+    }
+}
+```
 ___
 
 <h1 id="nunaliit_show_service">Working with the Nunaliit Show Service:</h1>
