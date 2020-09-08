@@ -1222,7 +1222,7 @@ function(doc, onTransformedFn, onSkippedFn) {
 // documents which have matching species name.
 function(doc, onTransformedFn, onSkippedFn){
     // Collect all species data
-    if (!window.species) {
+    if (!window.speciesDocs) {
         atlasDesign.queryView({
             viewName: 'nunaliit-schema'
             ,startkey: 'myatlas_species'
