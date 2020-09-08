@@ -1223,65 +1223,66 @@ function(doc, onTransformedFn, onSkippedFn) {
 function(doc, onTransformedFn, onSkippedFn){
     // Collect all species data
     if (!window.species) {
-    atlasDesign.queryView({
-        viewName: 'nunaliit-schema'
-        ,startkey: 'myatlas_species'
-        ,endkey: 'myatlas_species'
-        ,include_docs: true
-        ,onSuccess: function(rows) {
+        atlasDesign.queryView({
+            viewName: 'nunaliit-schema'
+            ,startkey: 'myatlas_species'
+            ,endkey: 'myatlas_species'
+            ,include_docs: true
+            ,onSuccess: function(rows) {
 
-            //Define empty array for storing relation data
-            window.speciesDocs = [];
+                //Define empty array for storing relation data
+                window.speciesDocs = [];
 
-            //Push id values into arrays if this hasn't been encountered yet
-            for (var i = 0; i < rows.length; i += 1) {
-                var doc = rows[i].doc;
-                if (doc.myatlas_species.id
-                    && doc.myatlas_species.name) {
-                    var species_doc = {
-                        "doc_id": doc._id,
-                        "species_name": doc.myatlas_species.name
-                    };
+                //Push id values into arrays if this hasn't been encountered yet
+                for (var i = 0; i < rows.length; i += 1) {
+                    var doc = rows[i].doc;
+                    if (doc.myatlas_species.id
+                        && doc.myatlas_species.name) {
+                        var species_doc = {
+                            "doc_id": doc._id,
+                            "species_name": doc.myatlas_species.name
+                        };
 
-                    window.speciesDocs.push(species_doc);
+                        window.speciesDocs.push(species_doc);
+                    }
+                }
+
+                if (window.speciesDocs) {
+                    updateObservationDocs();
                 }
             }
-
-            if (window.speciesDocs) {
-                updateObservationDocs();
+            ,onError: function(errorMsg) {
+                throw 'Error retrieving relation data';
+            }
+        });
+    }
+    
+    if (window.speciesDocs) {
+        updateObservationDocs();
+    }
+    
+    function updateObservationDocs() {
+        var updateRequired = false;
+     
+        if (doc && doc.myatlas_observation && doc.myatlas_observation.species ) {
+            for (var i = 0; i < window.speciesDocs.length; i += 1) {
+                if (doc.myatlas_observation.species === window.speciesDocs[i].name) {          			
+                    var species_reference = {
+                        "nunaliit_type": "reference",
+                        "doc": window.species[i].doc_id
+                    };
+            			
+                    doc.myatlas_observation.species_ref = species_reference;        				
+                    updateRequired = true;
+                }
             }
         }
-        ,onError: function(errorMsg) {
-            throw 'Error retrieving relation data';
-        }
-    });
-}
-    
-if (window.speciesDocs) {
-    updateObservationDocs();
-}
-    
-function updateObservationDocs() {
-    var updateRequired = false;
-     
-    if (doc && doc.myatlas_observation && doc.myatlas_observation.species ) {
-        for (var i = 0; i < window.speciesDocs.length; i += 1) {
-            if (doc.myatlas_observation.species === window.speciesDocs[i].name) {          			
-                var species_reference = {
-                    "nunaliit_type": "reference",
-                    "doc": window.species[i].doc_id
-                };
-            			
-                doc.myatlas_observation.species_ref = species_reference;        				
-                updateRequired = true;
-            }        		
-        }
-    }
             
-    if (updateRequired) {
-        onTransformedFn();
-    } else {
-        onSkippedFn();
+        if (updateRequired) {
+            onTransformedFn();
+        } else {
+            onSkippedFn();
+        }
     }
 }
 ```
