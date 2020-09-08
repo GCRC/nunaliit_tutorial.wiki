@@ -1119,8 +1119,55 @@ Although nunaliit documents can be manually modified on a document by document b
 6. Add JavaScript to text window to transform your documents and click 'OK' button. (see examples below of transformation scripts).
 
 <h3 id="data_modification_example_update_schema_field_name">Example - Update a schema field name:</h3>
+```javascript
+function(doc, onTransformedFn, onSkippedFn) {
+     var updateRequired = false;
+     var schemaName = 'schema_name';
+     var oldFieldName = 'old_field_name';
+     var newFieldName = 'new_field_name';
 
+     if (doc 
+         && Object.hasOwnProperty.call(doc, schemaName)) {
+         var schemaDoc = doc[schemaName];
+         if (Object.hasOwnProperty.call(schemaDoc, oldFieldName)
+             && !Object.hasOwnProperty.call(schemaDoc, newFieldName)) {
+             schemaDoc[newFieldName] = schemaDoc[oldFieldName];
+             delete schemaDoc[oldFieldName];
+             updateRequired = true;
+         }
+     }
 
+     if( updateRequired ){
+         onTransformedFn();
+     } else {
+         onSkippedFn();
+     }
+}
+```
+
+<h3 id="data_modification_example_update_schema_name">Example - Update a schema name:</h3>
+```javascript
+function(doc, onTransformedFn, onSkippedFn) {
+     var updateRequired = false;
+     var oldSchemaName = 'old_schema_name';
+     var newSchemaName = 'new_schema_name';
+
+     if (doc 
+         && Object.hasOwnProperty.call(doc, oldSchemaName)
+         && !Object.hasOwnProperty.call(doc, newSchemaName)) {
+         doc[newSchemaName] = doc[oldSchemaName];
+         delete doc[oldSchemaName];
+         doc.nunaliit_schema = newSchemaName;
+         updateRequired = true;
+     }
+
+     if (updateRequired) {
+         onTransformedFn();
+     } else {
+         onSkippedFn();
+     }
+}
+```
 ___
 
 <h1 id="nunaliit_show_service">Working with the Nunaliit Show Service:</h1>
