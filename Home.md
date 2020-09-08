@@ -1105,10 +1105,15 @@ QGIS is a leading GIS package which is freely available. For those working with 
 
 ___
 
-<h1 id="doc_modification">Modifying Data with the Doc Modification Tool:</h1>
+<h1 id="data_modification">Modifying Data with the Data Modification Tool:</h1>
 
+Although nunaliit documents can be manually modified on a document by document basis through the atlas interface. You can also modify a collection of documents using the data modification tool, using a JavaScript to automate the process. 
 
+<h2>Steps to process multiple documents with the Data Modification tool:</h2>
 
+1. Login to the atlas
+2. Open the Data Modification tool page `<nunaliit-atlas-url>/tools/select.html`
+3. 
 
 ___
 
