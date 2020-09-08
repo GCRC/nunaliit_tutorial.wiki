@@ -22,7 +22,7 @@
 </ul></li>
 <li><a href="#creating_data">Creating Data</a></li>
 <li><a href="#importing_data">Importing Data</a></li>
-<li><a href="#doc_modification">Modifying Data with the Doc Modification Tool</a></li>
+<li><a href="#data_modification">Modifying Data with the Data Modification Tool</a></li>
 <li><a href="#nunaliit_show_service">Working with the Nunaliit Show Service</a></li>
 <li><a href="#add_jr_slide_show">Add a full width slide show</a></li>
 <li><a href="#extending_nunaliit">Extending Nunaliit Codebase</a></li>
