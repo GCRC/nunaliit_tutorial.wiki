@@ -1121,6 +1121,10 @@ Although nunaliit documents can be manually modified on a document by document b
 <h3 id="data_modification_example_update_schema_field_name">Example - Update the name of schema field:</h3>
 
 ```javascript
+// Steps to use script:
+//  1. Update values for schemaName, oldFieldName, and newFieldName variables.
+//  2. Replace default transform script with this updated script.
+//  3. Run the script.
 function(doc, onTransformedFn, onSkippedFn) {
      var updateRequired = false;
      var schemaName = 'schema_name';
@@ -1150,6 +1154,10 @@ function(doc, onTransformedFn, onSkippedFn) {
 <h3 id="data_modification_example_update_schema_name">Example - Update the name of a schema:</h3>
 
 ```javascript
+// Steps to use script:
+//  1. Update values for oldSchemaName, and newSchemaName variables.
+//  2. Replace default transform script with this updated script.
+//  3. Run the script.
 function(doc, onTransformedFn, onSkippedFn) {
      var updateRequired = false;
      var oldSchemaName = 'old_schema_name';
