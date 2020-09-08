@@ -1195,12 +1195,11 @@ function(doc, onTransformedFn, onSkippedFn) {
 
      if (doc 
          && Object.hasOwnProperty.call(doc, schemaName)) {
-         if (Object.hasOwnProperty.call(doc, 'nunaliit_layers')
-             && doc.nunaliit_layers.indexOf(layerName) < 0) {
-             doc.nunaliit_layers.push(layerName);
-             updateRequired = true;
-         } else {
+         if (!Object.hasOwnProperty.call(doc, 'nunaliit_layers') {
              doc.nunaliit_layers = [];
+         }
+
+         if (doc.nunaliit_layers.indexOf(layerName) < 0) {
              doc.nunaliit_layers.push(layerName);
              updateRequired = true;
          }
