@@ -1085,7 +1085,7 @@ Assuming no errors existed in the data-set, a series of new proposed documents o
 
 [[https://github.com/boikle/nunaliit_tutorial/blob/master/media/import_verification.png]]
 
-<h2>Tools for converting data into JSON or GeoJSON format:</h2>
+<h2 id="tools_for_converting_data">Tools for converting data into JSON or GeoJSON format:</h2>
 Although data-sets can be imported into Nunaliit, your data may be in a different format than JSON or GeoJSON. For example you may have collected your data in a spread sheet or are working with different spatial data format in a GIS. Although there are numerous ways to convert your existing data-sets into JSON or GeoJSON formats, here are two free software packages which can help with data conversion.
 
 <h2>csv2json (<a href="https://www.npmjs.com/package/csv2json"> https://www.npmjs.com/package/csv2json</a>):</h2> Frequently when collecting data you will be working with tables. Regardless of the spreadsheet/database program you’re working with or the file type, you’ll likely be able to export the table data into a comma separated values (csv) file format.<em> Helpful Tip: if your csv data contains strings commas, try exporting your data with each value wrapped in quotes.</em>
