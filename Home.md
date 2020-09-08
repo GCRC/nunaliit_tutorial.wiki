@@ -1180,6 +1180,40 @@ function(doc, onTransformedFn, onSkippedFn) {
 }
 
 ```
+
+<h3 id="data_modification_example_add_layer_to_schema_docs">Example - Add layer to schema docs:</h3>
+
+```javascript
+// Steps to use script:
+//  1. Update values for schemaName, and layerName variables.
+//  2. Replace default transform script with this updated script.
+//  3. Run the script.
+function(doc, onTransformedFn, onSkippedFn) {
+     var updateRequired = false;
+     var schemaName = 'schema_name';
+     var layerName = 'new_layer';
+
+     if (doc 
+         && Object.hasOwnProperty.call(doc, schemaName)) {
+         if (Object.hasOwnProperty.call(doc, 'nunaliit_layers')
+             && doc.nunaliit_layers.indexOf(layerName) < 0) {
+             doc.nunaliit_layers.push(layerName);
+             updateRequired = true;
+         } else {
+             doc.nunaliit_layers = [];
+             doc.nunaliit_layers.push(layerName);
+             updateRequired = true;
+         }
+     }
+
+     if( updateRequired ){
+         onTransformedFn();
+     } else {
+         onSkippedFn();
+     }
+}
+```
+
 ___
 
 <h1 id="nunaliit_show_service">Working with the Nunaliit Show Service:</h1>
