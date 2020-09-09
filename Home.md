@@ -326,7 +326,7 @@ schema.testatlas_bank/<br/>
 ├── nunaliit_type.txt<br/>
 └── relatedSchemas.json<br/>
 
-Updating the schema’s design can be performed by defining the structure of the schema in the definition.json file. Instructions on how to create defintion.json files, including a complete list of field options, can be found on the <a href="https://github.com/GCRC/nunaliit/wiki/Atlas-Builder-Documentation#schema-definition" target="_blank" rel="noopener">atlas builder wiki pages</a>.
+Updating the schema’s design can be performed by defining the structure of the schema in the definition.json file. Instructions on how to create definition.json files, including a complete list of field options, can be found on the <a href="https://github.com/GCRC/nunaliit/wiki/Atlas-Builder-Documentation#schema-definition" target="_blank" rel="noopener">atlas builder wiki pages</a>.
 
 Using the schema designs shown above, I’ve included three examples of the definition files for the bank, person and transaction schemas.
 
@@ -466,7 +466,7 @@ Following the update of the atlas, you should now be able to use these schemas i
 
 <h3>Customizing your schema:</h3>
 
-Using the add-schema and update-schema tools allows for quick creation and updating of schema documents in Nunaliit. However, you are not limited to the use of these tools. You can edit the files in the schema directory, allowing an atlas builder to customize your schema’s design. Note: If you decided to customize a schema, you will likely want to delete your definition.json file from the schema directory to prevent your custom changes being overwritten accidentally with the nunaliit update-schema --all.
+Using the add-schema and update-schema tools allows for quick creation and updating of schema documents in Nunaliit. However, you are not limited to the use of these tools. You can edit the files in the schema directory, allowing an atlas builder to customize your schema’s design. Note: If you decided to customize a schema, you will likely want to delete your definition.json file from the schema directory to prevent your custom changes being overwritten accidentally with the `nunaliit update-schema --all`.
 
 ___
 
