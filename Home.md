@@ -477,94 +477,94 @@ Although a wide variety of pre-built search functions exist, occasionally you ma
 1. Add a custom search function to `htdocs/nunaliit_custom.js`.
 
 ```javascript
-    // Custom Search Function class added to 
-    var DialogFactorySearchBriefSpecies = $n2.Class($n2.couchDialogs.SearchBriefDialogFactory, {
+// Custom Search Function class which lists species documents, using their English species name,
+// or the species scientific name when the English name doesn't exist in the document.
+var DialogFactorySearchBriefSpecies = $n2.Class($n2.couchDialogs.SearchBriefDialogFactory, {
 
-        atlasDesign: null,
+    atlasDesign: null,
 
-        initialize: function(opts_) {
+    initialize: function(opts_) {
 
-            var opts = $n2.extend({
-                atlasDesign: null,
-                showService: null,
-                dialogPrompt: 'Select Species'
-            },opts_);
+        var opts = $n2.extend({
+            atlasDesign: null,
+            showService: null,
+            dialogPrompt: 'Select Species'
+        },opts_);
 
-            $n2.couchDialogs.SearchBriefDialogFactory.prototype.initialize.call(this, opts);
+        $n2.couchDialogs.SearchBriefDialogFactory.prototype.initialize.call(this, opts);
 
-            this.atlasDesign = opts.atlasDesign;
-        },
+        this.atlasDesign = opts.atlasDesign;
+    },
 
-        getDocuments: function(opts_) {
-            var opts = $n2.extend({
-                onSuccess: function(docs) {},
-                onError: function(err) {}
-            },opts_);
+    getDocuments: function(opts_) {
+        var opts = $n2.extend({
+            onSuccess: function(docs) {},
+            onError: function(err) {}
+        },opts_);
 
-            this.atlasDesign.queryView({
-                viewName: 'nunaliit-schema',
-                startkey: 'myatlas_species',
-                endkey: 'myatlas_species',
-                include_docs: true,
-                onSuccess: function(rows) {
-                    var docs = [];
-                    for (var i = 0, e = rows.length; i < e; i += 1) {
-                        var doc = rows[i].doc;
-                        if (doc) {
-                            docs.push(doc);
-                        }
+        // Get a collection of myatlas_species documents
+        this.atlasDesign.queryView({
+            viewName: 'nunaliit-schema',
+            startkey: 'myatlas_species',
+            endkey: 'myatlas_species',
+            include_docs: true,
+            onSuccess: function(rows) {
+                var docs = [];
+                for (var i = 0; i < rows.length; i += 1) {
+                    var doc = rows[i].doc;
+                    if (doc) {
+                        docs.push(doc);
+                    }
+                }
+
+                // Sort collection of species documents
+                docs.sort(function(d1,d2) {
+                    var n1 = getSpeciesNameFromDoc(d1);
+                    var n2 = getSpeciesNameFromDoc(d2);
+
+                    if (n2 > n1) {
+                        return -1;
+                    } else if (n2 < n1) {
+                        return 1;
+                    } else {
+                        return 0;
                     }
 
-                    docs.sort(function(d1,d2) {
-                        var n1 = getSpeciesNameFromDoc(d1);
-                        var n2 = getSpeciesNameFromDoc(d2);
+                    // Get the species name from a doc
+                    // return the English name, or scientific name depending on availability.
+                    function getSpeciesNameFromDoc(doc) {
+                        var name = '';
+                        if (doc && doc.myatlas_species) {
+                            if (typeof doc.myatlas_species.english_name === 'string'
+                                && doc.myatlas_species.english_name.length > 0) {
+                                name = doc.myatlas_species.english_name;
 
-                        if (n2 > n1) {
-                            return -1;
-                        } else if (n2 < n1) {
-                            return 1;
-                        } else {
-                            return 0;
-                        }
-
-                        function getSpeciesNameFromDoc(doc) {
-                            var name = '';
-                            if (doc && doc.myatlas_species) {
-                                if (typeof doc.myatlas_species.english_name === 'string'
-                                    && doc.myatlas_species.english_name.length > 0) {
-                                    name = doc.myatlas_species.english_name;
-                                } else if (typeof doc.myatlas_species.scientific_name === 'string'
-                                    && doc.myatlas_species.scientific_name.length > 0) {
-                                    name = doc.myatlas_species.scientific_name;
-                                }
+                            } else if (typeof doc.myatlas_species.scientific_name === 'string'
+                                && doc.myatlas_species.scientific_name.length > 0) {
+                                name = doc.myatlas_species.scientific_name;
                             }
-                            return name;
                         }
-                    });
+                        return name;
+                    }
+                });
 
-                    opts.onSuccess(docs);
-                },
-                onError: function(errorMsg) {
-                    $n2.log('Unable to retrieve species documents: ' + errorMsg);
-                }
-            });
-        }
-    });
+                opts.onSuccess(docs);
+            },
+            onError: function(errorMsg) {
+                $n2.log('Unable to retrieve species documents: ' + errorMsg);
+            }
+        });
+    }
+});
 ```
 2. Add search function to the Dialog Service in the `window.nunaliit_custom.configuration` function in the `htdocs/nunaliit_custom.js`:
 
 ```javascript
 window.nunaliit_custom.configuration = function(config, callback){
 
-
     atlasDb = config.atlasDb;
     atlasDesign = config.atlasDesign;
     siteDesign = config.siteDesign;
-   
-    config.directory.showService.options.preprocessDocument = function(doc) {
-       
-        return doc;
-    };
 
     // Dialog Service
     if( config.directory.dialogService ){
