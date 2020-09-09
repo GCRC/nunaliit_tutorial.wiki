@@ -470,29 +470,6 @@ Using the add-schema and update-schema tools allows for quick creation and updat
 
 ___
 
-<h1 id="atlases">Atlases</h1>
-<h2 id="add_language">Add a language</h2>
-
-Nunaliit atlases offers the language choices English and French for viewing the atlas content. However you can add new language choices to the atlas by creating a language definition object and adding it to the language service in the window function found in the `htdocs/nunaliit_custom.js`.
-
-The language definition object should include a <a href="https://www.w3schools.com/tags/ref_language_codes.asp">language code</a> and the name you want to show in the language picker widget drop down list.
-
-Example:
-
-```javascript
-window.nunaliit_custom.configuration = function(config, callback) {
-
-    var farsiDef = {
-        code: 'fa',
-        name: 'فارسی'
-    };
-
-    config.directory.languageService.addLanguage(farsiDef);
-...
-}
-```
-___
-
 <h1 id="module">Modules</h1>
 <h2 id="create_a_module">Create a module</h2>
 
@@ -772,6 +749,50 @@ customService.setOption('defaultModuleIdentifier','module.demo');
 
 You will notice that the final parameter being passed to the setOption method, states the id of the demo module ‘module.demo’. To change the default module, simply replace the ‘module.demo’ id with the id of the new module you wish to have as the default.
 
+___
+
+<h1 id="atlases">Atlases</h1>
+<h2 id="add_language">Add a language</h2>
+
+Nunaliit atlases offers the language choices English and French for viewing the atlas content. However you can add new language choices to the atlas by creating a language definition object and adding it to the language service in the window function found in the `htdocs/nunaliit_custom.js`.
+
+The language definition object should include a <a href="https://www.w3schools.com/tags/ref_language_codes.asp">language code</a> and the name you want to show in the language picker widget drop down list.
+
+Example:
+
+```javascript
+window.nunaliit_custom.configuration = function(config, callback) {
+
+    var farsiDef = {
+        code: 'fa',
+        name: 'فارسی'
+    };
+
+    config.directory.languageService.addLanguage(farsiDef);
+...
+}
+```
+
+<h2 id="load_custom_scripts">Load custom scripts:</h2>
+
+Nunaliit provides a method of loading custom scripts through the `htdocs/nunaliit_custom.js`. To do this, pass a list of strings of script file locations to a `$n2.scripts.loadCustomScripts` method. See example below.
+
+Example:
+
+```javascript
+    window.nunaliit_custom.configuration = function(config, callback) {
+        ...
+        callback();
+    };
+
+    // Custom scripts being loaded
+    $n2.scripts.loadCustomScripts([
+	'js/my_custom_script.js'
+	,'js/my_other_custom_script.js'
+    ]);
+
+})(jQuery,nunaliit2);
+```
 ___
 
 <h1 id="navigation_bar">Navigation Bar</h1>
