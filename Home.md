@@ -1820,6 +1820,129 @@ At this point you should have a functioning custom filter working in a nunaliit 
 
 <h2 id="custom_widgets">Custom widgets</h2>
 
+Nunaliit offers a large number of widgets which are frequently asked by atlas builders (see <a href="https://github.com/GCRC/nunaliit/wiki/Nunaliit-Documentation-for-Atlas-Builders#atlas_widget">wiki</a> for examples), but occasionally a custom widget is needed for functionality not already built into Nunaliit. This tutorial will walk you through the process of creating a simple button widget, which both sends and listens for unique Nunaliit dispatcher events. 
+
+<h3>Steps for adding custom widget code to an atlas</h3>
+
+1. Create a new widget class containing the custom code for the widget. An example of this can be seen in the BtnWidget sample below.
+2. The new custom widget needs to be handled by for checking availability and displaying the widget if it’s available.
+
+```javascript
+var BtnWidget = $n2.Class('BtnWidget', {
+   
+    containerClass: null,
+    dispatchService: null,
+   
+    initialize: function(opts_){
+
+        var opts = $n2.extend({
+            containerClass: null
+            ,config: null
+            ,options: null
+            ,widgetOptions: null
+        },opts_);
+       
+        var _this = this;
+       
+        this.containerClass = "." + opts.containerClass;
+        this.dispatchService = opts.dispatchService;
+       
+        if (opts.config) {
+            if (opts.config.directory) {
+                this.dispatchService = opts.config.directory.dispatchService;
+            };
+        };
+       
+        // Create Button and set initial state
+        this._createButton();
+
+        if (this.dispatchService) {
+            
+            // Register with dispatch service
+            var f = function(m, addr, dispatcher){
+                _this._handle(m, addr, dispatcher);
+            };
+
+            this.dispatchService.register(DH, 'buttonWidgetClicked', f);
+
+            // Toggle display type (grid or list view)
+            $('.btn_widget').on('click', function() {
+                _this.dispatchService.synchronousCall(DH,{
+                    type: 'buttonWidgetClicked'
+                });
+            });
+        };
+
+        $n2.log("BtnWidget: ", this);
+    },
+
+    _createButton: function() {
+       
+        // Remove button if it already exists
+        $('.btn_widget').remove();
+       
+        $('<button>')
+            .addClass('btn_widget')
+	.text(‘Button Widget’)
+            .appendTo(this.containerClass);
+       
+    },   
+  
+    _showAlert: function(m) {
+       	alert('Button widget Was clicked!');
+    },
+   
+    _handle: function(m){
+        if( 'buttonWidgetClicked' === m.type ){
+            this._showAlert(m);
+        };
+    }  
+   
+});
+
+function handleWidgetIsAvailable(m){
+   if( m.widgetType === 'button_widget' ){
+        m.isAvailable = true;
+    };
+};
+
+function handleWidgetDisplay(m){
+     if (m.widgetType === 'button_widget') {
+            new BtnWidget({
+                config: m.config,
+                widgetOptions: m.widgetOptions,
+                containerClass: m.containerId
+            });
+    };
+};
+
+window.nunaliit_custom.configuration = function(config, callback) {
+
+	if (config.directory.dispatchService) {
+		dispatchService = config.directory.dispatchService;
+
+		dispatchService.register(DH,'widgetIsTypeAvailable',handleWidgetIsTypeAvailable);
+                        dispatchService.register(DH,'widgetDisplay',handleWidgetDisplay);
+	}
+	
+	callback();
+};
+```
+
+3. Add the custom button widget to a module’s widgets.json. Note: that the widgetType matches the widget type defined in the handleWidgetIsAvailable and handleWidgetDisplay functions defined in the `htdocs/nunaliit_custom.js`.
+
+```
+[
+...
+    ,{
+        "widgetType": "button_widget"
+        ,"containerClass": "nunaliit_header"
+    }
+]
+```
+
+4. The last step is updating the atlas, and refreshing the browser. The new custom widget should now be seen in the module you installed it on, and when clicked an alert window should appear.
+
 ___
 
 <h1 id="debugging_nunaliit">Debugging Nunaliit</h1>
