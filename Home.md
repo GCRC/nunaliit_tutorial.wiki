@@ -446,7 +446,7 @@ Using the schema designs shown above, I’ve included three examples of the defi
 }
 ```
 
-<h3>Updating Schemas:</h3>
+<h2 id="updating_schemas">Updating Schemas:</h2>
 Once the definition.json files are updated with the new schema design structures, you can update the schemas in a number of ways. You can either update each schema individually or you can update all of the schemas at once.
 
 <h3>Update a specific schema:</h3>
@@ -467,6 +467,140 @@ Following the update of the atlas, you should now be able to use these schemas i
 <h3>Customizing your schema:</h3>
 
 Using the add-schema and update-schema tools allows for quick creation and updating of schema documents in Nunaliit. However, you are not limited to the use of these tools. You can edit the files in the schema directory, allowing an atlas builder to customize your schema’s design. Note: If you decided to customize a schema, you will likely want to delete your definition.json file from the schema directory to prevent your custom changes being overwritten accidentally with the `nunaliit update-schema --all`.
+
+<h2 id="custom_search_functions>Custom search functions</h2>
+
+Nunaliit schemas that have fields of type ‘reference’ are able to use search functions, which refine which documents will be listed in a reference field when selected. Nunaliit has various pre-built search functions which are listed in the <a href=”https://github.com/GCRC/nunaliit/wiki/Nunaliit-Documentation-for-Atlas-Builders#schema-definition”>wiki</a>.
+
+Although a wide variety of pre-built search functions exist, occasionally you may need a custom search function. The following tutorial provides the steps to create a custom search function, which lists species documents, using the English name of the species, or the scientific name when the English name doesn’t exist. 
+
+1. Add a custom search function to `htdocs/nunaliit_custom.js`.
+
+```javascript
+    // Custom Search Function class added to 
+    var DialogFactorySearchBriefSpecies = $n2.Class($n2.couchDialogs.SearchBriefDialogFactory, {
+
+        atlasDesign: null,
+
+        initialize: function(opts_) {
+
+            var opts = $n2.extend({
+                atlasDesign: null,
+                showService: null,
+                dialogPrompt: 'Select Species'
+            },opts_);
+
+            $n2.couchDialogs.SearchBriefDialogFactory.prototype.initialize.call(this, opts);
+
+            this.atlasDesign = opts.atlasDesign;
+        },
+
+        getDocuments: function(opts_) {
+            var opts = $n2.extend({
+                onSuccess: function(docs) {},
+                onError: function(err) {}
+            },opts_);
+
+            this.atlasDesign.queryView({
+                viewName: 'nunaliit-schema',
+                startkey: 'myatlas_species',
+                endkey: 'myatlas_species',
+                include_docs: true,
+                onSuccess: function(rows) {
+                    var docs = [];
+                    for (var i = 0, e = rows.length; i < e; i += 1) {
+                        var doc = rows[i].doc;
+                        if (doc) {
+                            docs.push(doc);
+                        }
+                    }
+
+                    docs.sort(function(d1,d2) {
+                        var n1 = getSpeciesNameFromDoc(d1);
+                        var n2 = getSpeciesNameFromDoc(d2);
+
+                        if (n2 > n1) {
+                            return -1;
+                        } else if (n2 < n1) {
+                            return 1;
+                        } else {
+                            return 0;
+                        }
+
+                        function getSpeciesNameFromDoc(doc) {
+                            var name = '';
+                            if (doc && doc.myatlas_species) {
+                                if (typeof doc.myatlas_species.english_name === 'string'
+                                    && doc.myatlas_species.english_name.length > 0) {
+                                    name = doc.myatlas_species.english_name;
+                                } else if (typeof doc.myatlas_species.scientific_name === 'string'
+                                    && doc.myatlas_species.scientific_name.length > 0) {
+                                    name = doc.myatlas_species.scientific_name;
+                                }
+                            }
+                            return name;
+                        }
+                    });
+
+                    opts.onSuccess(docs);
+                },
+                onError: function(errorMsg) {
+                    $n2.log('Unable to retrieve species documents: ' + errorMsg);
+                }
+            });
+        }
+    });
+```
+2. Add search function to the Dialog Service in the `window.nunaliit_custom.configuration` function in the `htdocs/nunaliit_custom.js`:
+
+```javascript
+window.nunaliit_custom.configuration = function(config, callback){
+
+
+    atlasDb = config.atlasDb;
+    atlasDesign = config.atlasDesign;
+    siteDesign = config.siteDesign;
+   
+    config.directory.showService.options.preprocessDocument = function(doc) {
+       
+        return doc;
+    };
+
+    // Dialog Service
+    if( config.directory.dialogService ){
+        var dialogService = config.directory.dialogService;
+
+            var dialogFactorySearchBriefSpecies = new DialogFactorySearchBriefSpecies({
+                atlasDesign: config.atlasDesign,
+                showService: config.directory.showService
+            });
+
+            dialogService.addFunctionToMap(
+                'myatlas_searchForSpecies',
+                dialogFactorySearchBriefSpecies.getDialogFunction()
+            );
+        ...
+     }
+   ...
+}
+```
+
+3. Use the custom function in your schema’s `definition.json`:
+```json
+{
+...
+       ,{
+            "type":"array"
+            ,"id":"species"
+            ,"label":"Species"
+            ,"elementType": "reference"
+            ,"searchFunction": "myatlas_searchForSpecies"
+            ,"includedInBrief":true
+        }
+}
+```
+
+4. Update schema using the updated schema definition. e.g. `../nunaliit/bin/nunaliit update-schema <schema-name>`
 
 ___
 
