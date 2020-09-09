@@ -597,6 +597,7 @@ window.nunaliit_custom.configuration = function(config, callback){
             ,"searchFunction": "myatlas_searchForSpecies"
             ,"includedInBrief": true
         }
+...
 }
 ```
 
