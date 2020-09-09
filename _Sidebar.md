@@ -3,6 +3,7 @@
 <li><a href="#atlas_directory_structure">Atlas Directory Structure</a><br/></li>
 <li><a href="#schemas">Schemas</a><br/><ul>
 <li><a href="#create_a_schema">Create a Schema</a><br/></li>
+<li><a href="#updating_schemas">Updating Schemas</a><br/></li>
 <li><a href="#custom_search_functions">Custom Search Functions</a><br/></li>
 </ul></li>
 <li><a href="#module">Modules</a><br/><ul>
