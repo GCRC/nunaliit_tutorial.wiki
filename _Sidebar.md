@@ -4,9 +4,6 @@
 <li><a href="#schemas">Schemas</a><br/><ul>
 <li><a href="#create_a_schema">Create a Schema</a><br/></li>
 </ul></li>
-<li><a href="#atlases">Atlases</a><br/><ul>
-<li><a href="#add_language">Add a language</a><br/></li>
-</ul></li>
 <li><a href="#module">Modules</a><br/><ul>
 <li><a href="#create_a_module">Create a Module</a><br/></li>
 <li><a href="#update_module_title">Update Module Title</a><br/></li>
@@ -15,6 +12,10 @@
 <li><a href="#enable_wheel_zoom">Enable Wheel Zoom</a><br/></li>
 <li><a href="#setting_up_a_wiki_doc_module">Setting Up a Wiki Document Module</a><br/></li>
 <li><a href="#update_default_module">Update Default Atlas Module</a><br/></li>
+</ul></li>
+<li><a href="#atlases">Atlases</a><br/><ul>
+<li><a href="#add_language">Add a language</a><br/></li>
+<li><a href="#load_custom_scripts">Load custom scripts</a><br/></li>
 </ul></li>
 <li><a href="#navigation_bar">Navigation Bar</a><br/><ul>
 <li><a href="#create_navigation_bar">Create Navigation Bar</a></li>
