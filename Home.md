@@ -1911,7 +1911,7 @@ function handleWidgetDisplay(m){
             new BtnWidget({
                 config: m.config,
                 widgetOptions: m.widgetOptions,
-                containerClass: m.containerId
+                containerClass: m.containerClass
             });
     };
 };
