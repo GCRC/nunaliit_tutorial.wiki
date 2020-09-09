@@ -1829,10 +1829,10 @@ Nunaliit offers a large number of widgets which are frequently asked by atlas bu
 
 ```javascript
 var BtnWidget = $n2.Class('BtnWidget', {
-   
+
     containerClass: null,
     dispatchService: null,
-   
+
     initialize: function(opts_){
 
         var opts = $n2.extend({
@@ -1902,18 +1902,18 @@ var BtnWidget = $n2.Class('BtnWidget', {
 });
 
 function handleWidgetIsTypeAvailable(m){
-   if( m.widgetType === 'button_widget' ){
+   if (m.widgetType === 'button_widget') {
         m.isAvailable = true;
-    };
+    }
 };
 
 function handleWidgetDisplay(m){
-     if (m.widgetType === 'button_widget') {
-            new BtnWidget({
-                config: m.config,
-                widgetOptions: m.widgetOptions
-            });
-    };
+    if (m.widgetType === 'button_widget') {
+        new BtnWidget({
+            config: m.config,
+            widgetOptions: m.widgetOptions
+        });
+    }
 };
 
 window.nunaliit_custom.configuration = function(config, callback) {
@@ -1921,7 +1921,7 @@ window.nunaliit_custom.configuration = function(config, callback) {
 	if (config.directory.dispatchService) {
 		dispatchService = config.directory.dispatchService;
 
-		dispatchService.register(DH,'widgetIsTypeAvailable',handleWidgetIsTypeAvailable);
+                dispatchService.register(DH,'widgetIsTypeAvailable',handleWidgetIsTypeAvailable);
                 dispatchService.register(DH,'widgetDisplay',handleWidgetDisplay);
 	}
 	
