@@ -1883,7 +1883,7 @@ var BtnWidget = $n2.Class('BtnWidget', {
        
         $('<button>')
             .addClass('btn_widget')
-	.text(‘Button Widget’)
+            .text('Button Widget')
             .appendTo(this.containerClass);
        
     },   
@@ -1922,7 +1922,7 @@ window.nunaliit_custom.configuration = function(config, callback) {
 		dispatchService = config.directory.dispatchService;
 
 		dispatchService.register(DH,'widgetIsTypeAvailable',handleWidgetIsTypeAvailable);
-                        dispatchService.register(DH,'widgetDisplay',handleWidgetDisplay);
+                dispatchService.register(DH,'widgetDisplay',handleWidgetDisplay);
 	}
 	
 	callback();
