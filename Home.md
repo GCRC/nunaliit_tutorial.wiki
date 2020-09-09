@@ -1578,18 +1578,19 @@ window.nunaliit_custom.configuration = function(config, callback) {
 ___
 
 <h1 id="extending_nunaliit">Extending Nunaliit</h1>
-
-Nunaliit has a lot of built in code, but often what is needed for a specific atlas is a variation of what is offered by generic Nunaliit. This portion of the tutorial will walk you through the process of extending an existing Nunaliit class to produce a custom filter (a very common requirement for atlases) or a custom widget. Although you don't need to be an expert programmer to make your own custom filter or widget, you should have a basic understanding of JavaScript, and object oriented programming to fully understand the following examples. 
+Nunaliit has a lot of built in code, but often what is needed is a variation of what is offered by generic Nunaliit. This portion of the tutorial will walk you through the process of creating a custom filter or a custom widget.
 
 <h2 id="custom_filters">Custom Filters</h2>
-The following custom filter tutorial walks you through the process of creating a custom filter based on year values stored in demo_project documents.
+The following custom filter tutorial demonstrates the process of creating a custom filter based on year values stored in demo_project documents. The tutorial demonstates how to extend an existing Nunaliit class, handle model events, and use that model filter with a selection widget.
 
 <h3>Use Case:</h3>
 A client has an atlas which contains demo_project documents which contains a field called year, and the year field contains a string value representing the year. The client has requested a model driven filter so that they can filter their demo_project documents, based on year. 
 
 Thankfully Nunaliit has much of this logic developed with it's $n2.modelFilter.SelectableDocumentFilter class, however it will need to adapted for the use case of filtering demo_project documents by year values. Therefore the first step is to extend this existing Nunaliit filter class and customise it for this scenario. In the sample code below, I've included a modified nunaliit_custom.js file (located in the htdocs directory). Although much of the code should look familiar to you, portions of it are unique to this use case, including;
 
-1. Near the top of the code block, you should see a new custom filter class called 'CustomFilterByYear'. This includes all of the logic for the extend $n2.modelFilter.SelectableDocumentFilter class.
+<h4>Add new filter class to code base</h4>
+
+1. Near the top of the code block below, you should see a new custom filter class called 'CustomFilterByYear'. This includes all of the logic for the extend $n2.modelFilter.SelectableDocumentFilter class.
 2. After the CustomFilterByYear class code block, there is a new handleModelEvents function. This function contains the logic required for handling model events for specific model types. In our case, if the modelType 'filterProjectsByYear' is encountered than the a new CustomFilterByYear object is instantiated.
 3. The last piece of new code, is near the bottom of the code block, in the window.nunaliit_custom.configuration function. Inside this function, you will see `dispatchService.register('demo', 'modelCreate', handleModelEvents);` which registers the handleModelEvents function when modelCreate events occur, so that our handleModelEvents function can process modelCreate events. 
 
@@ -1769,7 +1770,9 @@ Thankfully Nunaliit has much of this logic developed with it's $n2.modelFilter.S
 })(jQuery,nunaliit2);
 ```
 
-Now that the custom filter code has been added to nunaliit_custom.js. The next step is to use the custom filter in your module. In this case, both models.json code and widgets.json in a module need to be updated/added. Examples of both are shown below. Notice that in the models.json file, the model type used by the filter matches the model type in the handleModelEvents function above. Also notice that the source model id used by the widget matches the model id in the models.json.
+<h4>Use the custom filter code in a module:</h4>
+
+Now that the custom filter code has been added to nunaliit_custom.js, the next step is to use the custom filter in your module. In this case, both models.json code and widgets.json in a module need to be updated/added. Examples of both are shown below. Notice that in the models.json file, the model type used by the filter matches the model type in the handleModelEvents function above. Also notice that the source model id used by the widget matches the model id in the models.json.
 
 **models.json:**
 ```json
