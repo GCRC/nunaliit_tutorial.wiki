@@ -1577,9 +1577,12 @@ window.nunaliit_custom.configuration = function(config, callback) {
 
 ___
 
-<h1 id="extending_nunaliit">Extending Nunaliit to Create Custom Filters/Widgets</h1>
+<h1 id="extending_nunaliit">Extending Nunaliit</h1>
 
-Nunaliit has a lot of built in code, but often what is needed for a specific atlas is a variation of what is offered by generic Nunaliit. This portion of the tutorial will walk you through the process of extending an existing Nunaliit class to produce a custom filter (a very common requirement for atlases). Although you don't need to be an expect programmer to make your own custom filter, you should have a basic understanding of JavaScript, and object oriented programming to fully understand the following example. 
+Nunaliit has a lot of built in code, but often what is needed for a specific atlas is a variation of what is offered by generic Nunaliit. This portion of the tutorial will walk you through the process of extending an existing Nunaliit class to produce a custom filter (a very common requirement for atlases) or a custom widget. Although you don't need to be an expert programmer to make your own custom filter or widget, you should have a basic understanding of JavaScript, and object oriented programming to fully understand the following examples. 
+
+<h2 id="custom_filters">Custom Filters</h2>
+The following custom filter tutorial walks you through the process of creating a custom filter based on year values stored in demo_project documents.
 
 <h3>Use Case:</h3>
 A client has an atlas which contains demo_project documents which contains a field called year, and the year field contains a string value representing the year. The client has requested a model driven filter so that they can filter their demo_project documents, based on year. 
@@ -1811,6 +1814,8 @@ Now that the custom filter code has been added to nunaliit_custom.js. The next s
 ```
 
 At this point you should have a functioning custom filter working in a nunaliit module. If you run into problems, common issues include; the model used by your filter isn't set up properly (e.g. model selection uses a schema name which is incorrect), or the modelId and modelType values don't match between the various parts of your code, or there is a error in your custom code. 
+
+<h2 id="custom_widgets">Custom widgets</h2>
 
 ___
 
