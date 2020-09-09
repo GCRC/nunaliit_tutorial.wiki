@@ -468,9 +468,9 @@ Following the update of the atlas, you should now be able to use these schemas i
 
 Using the add-schema and update-schema tools allows for quick creation and updating of schema documents in Nunaliit. However, you are not limited to the use of these tools. You can edit the files in the schema directory, allowing an atlas builder to customize your schema’s design. Note: If you decided to customize a schema, you will likely want to delete your definition.json file from the schema directory to prevent your custom changes being overwritten accidentally with the `nunaliit update-schema --all`.
 
-<h2 id="custom_search_functions>Custom search functions</h2>
+<h2 id="custom_search_functions">Custom search functions:</h2>
 
-Nunaliit schemas that have fields of type ‘reference’ are able to use search functions, which refine which documents will be listed in a reference field when selected. Nunaliit has various pre-built search functions which are listed in the <a href=”https://github.com/GCRC/nunaliit/wiki/Nunaliit-Documentation-for-Atlas-Builders#schema-definition”>wiki</a>.
+Nunaliit schemas that have fields of type ‘reference’ are able to use search functions, which refine which documents will be listed in a reference field when selected. Nunaliit has various pre-built search functions which are listed in the <a href="https://github.com/GCRC/nunaliit/wiki/Nunaliit-Documentation-for-Atlas-Builders#schema-definition">wiki</a>.
 
 Although a wide variety of pre-built search functions exist, occasionally you may need a custom search function. The following tutorial provides the steps to create a custom search function, which lists species documents, using the English name of the species, or the scientific name when the English name doesn’t exist. 
 
