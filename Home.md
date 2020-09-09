@@ -1936,7 +1936,7 @@ window.nunaliit_custom.configuration = function(config, callback) {
 ...
     ,{
         "widgetType": "button_widget"
-        ,"containerClass": "nunaliit_header"
+        ,"containerClass": "nunaliit_module_title"
     }
 ]
 ```
