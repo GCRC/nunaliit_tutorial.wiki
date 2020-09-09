@@ -1900,7 +1900,7 @@ var BtnWidget = $n2.Class('BtnWidget', {
    
 });
 
-function handleWidgetIsAvailable(m){
+function handleWidgetIsTypeAvailable(m){
    if( m.widgetType === 'button_widget' ){
         m.isAvailable = true;
     };
