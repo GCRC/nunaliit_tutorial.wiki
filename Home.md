@@ -1836,8 +1836,7 @@ var BtnWidget = $n2.Class('BtnWidget', {
     initialize: function(opts_){
 
         var opts = $n2.extend({
-            containerClass: null
-            ,config: null
+            config: null
             ,options: null
             ,widgetOptions: null
         },opts_);
