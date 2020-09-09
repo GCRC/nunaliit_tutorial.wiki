@@ -586,16 +586,16 @@ window.nunaliit_custom.configuration = function(config, callback){
 ```
 
 3. Use the custom function in your schema’s `definition.json`:
-```json
+```
 {
 ...
        ,{
-            "type":"array"
-            ,"id":"species"
-            ,"label":"Species"
+            "type": "array"
+            ,"id": "species"
+            ,"label": "Species"
             ,"elementType": "reference"
             ,"searchFunction": "myatlas_searchForSpecies"
-            ,"includedInBrief":true
+            ,"includedInBrief": true
         }
 }
 ```
