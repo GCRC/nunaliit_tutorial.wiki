@@ -1844,7 +1844,9 @@ var BtnWidget = $n2.Class('BtnWidget', {
        
         var _this = this;
        
-        this.containerClass = "." + opts.containerClass;
+        if (opts.widgetOptions && opts.widgetOptions.containerClass) {
+            this.containerClass = "." + opts.widgetOptions.containerClass;
+        }
         this.dispatchService = opts.dispatchService;
        
         if (opts.config) {
@@ -1910,8 +1912,7 @@ function handleWidgetDisplay(m){
      if (m.widgetType === 'button_widget') {
             new BtnWidget({
                 config: m.config,
-                widgetOptions: m.widgetOptions,
-                containerClass: m.containerClass
+                widgetOptions: m.widgetOptions
             });
     };
 };
