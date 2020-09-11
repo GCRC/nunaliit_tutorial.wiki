@@ -1828,6 +1828,11 @@ Nunaliit offers a large number of widgets which are frequently asked by atlas bu
 2. The new custom widget needs to be handled by for checking availability and displaying the widget if it’s available.
 
 ```javascript
+// Simple widget class that demostrates the basic structure of a widget which
+// uses custom dispatch event. 
+// 
+// The widget creates a button, which when clicked sends a dispatch event that
+// when handled displays an alert window on the screen.
 var BtnWidget = $n2.Class('BtnWidget', {
 
     containerClass: null,
@@ -1845,9 +1850,10 @@ var BtnWidget = $n2.Class('BtnWidget', {
        
         if (opts.widgetOptions && opts.widgetOptions.containerClass) {
             this.containerClass = "." + opts.widgetOptions.containerClass;
+        } else {
+            $n2.logError("containerClass must be defined for button widget");
         }
-        this.dispatchService = opts.dispatchService;
-       
+
         if (opts.config) {
             if (opts.config.directory) {
                 this.dispatchService = opts.config.directory.dispatchService;
@@ -1877,8 +1883,8 @@ var BtnWidget = $n2.Class('BtnWidget', {
         $n2.log("BtnWidget: ", this);
     },
 
+    // Add a button element to the container class
     _createButton: function() {
-       
         // Remove button if it already exists
         $('.btn_widget').remove();
        
@@ -1889,11 +1895,15 @@ var BtnWidget = $n2.Class('BtnWidget', {
        
     },   
   
+    // Display an alert window once a button widget click event is handled 
+    // by the dispatcher.
     _showAlert: function(m) {
        	alert('Button widget Was clicked!');
     },
    
+    // Dispatch event handler function
     _handle: function(m){
+        // When 'buttonWidgetClicked' events occur, call _showAlert method.
         if( 'buttonWidgetClicked' === m.type ){
             this._showAlert(m);
         };
