@@ -36,8 +36,8 @@
 <li><a href="#data_modification_example_query_another_schema_and_update_docs">Example - Query another schema and update docs</a></li>
 </ul></li>
 <li><a href="#nunaliit_show_service">Working with the Nunaliit Show Service</a><ul>
-<li><a href="#show_service_media_view">Example Media View</li>
-<li><a href="#show_service_document_list">Example Document List</li>
+<li><a href="#show_service_media_view">Example - Media View</li>
+<li><a href="#show_service_document_list">Example - Document List</li>
 </ul></li>
 <li><a href="#add_jr_slide_show">Add a full width slide show</a></li>
 <li><a href="#extending_nunaliit">Extending Nunaliit Codebase</a><ul>
