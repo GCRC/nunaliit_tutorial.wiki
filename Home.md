@@ -1505,6 +1505,8 @@ Steps to create a custom document list:
 1. Add custom list code to `htdocs/nunaliit_custom.js`, see handleDocumentQueryList function in code sample below for an example of custom document list code.
 
 ```javascript
+atlasDesign = config.atlasDesign;
+
 function handleDocumentQueryList(m) {
     // Handle custom document list show service 'demo_place_docs_without_geoms'
     if (m.listType === 'demo_place_docs_without_geoms') {
