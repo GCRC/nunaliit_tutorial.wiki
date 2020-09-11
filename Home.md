@@ -1497,6 +1497,75 @@ The following example describes the process of inserting an existing media docum
 3. Open/refresh the module page you’ve changed in a browser, and you should see a thumbnail of the media document you searched for in Step 1 which you can now click on to open the document. Note: In some cases (for example if the HTML content is being added with JavaScript), you will need to manually invoke the show service to update the element which is described in the wiki linked above using the show service function fixElementAndChildren.
 
 <h2 id="show_service_document_list">Show Service Example - Custom Document List</h2>
+
+**Use Case**: 
+An atlas user is updating existing demo_place schema documents with location data when it's missing. To aid this user in this process, a list of demo_place schema documents needs to be displayed in a module side panel which lists all demo_place documents which don't currently have nunaliit geometries associated with them.
+
+Steps to create a custom document list:
+1. Add custom list code to `htdocs/nunaliit_custom.js`, see handleDocumentQueryList function in code sample below for an example of custom document list code.
+
+```javascript
+function handleDocumentQueryList(m) {
+    \\ Handle custom document list show service 'demo_place_docs_without_geoms'
+    if (m.listType === 'demo_place_docs_without_geoms') {
+        var docs = [];
+        var docIds = [];
+
+        atlasDesign.queryView({
+            viewName: 'nunaliit-schema'
+            ,keys: [m.listName, m.listName]
+            ,include_docs: true
+            ,reduce: false
+            ,onSuccess: function(rows) {
+                var doc, schemaObj;
+                for (var i = 0; i < rows.length; i += 1) {
+                    doc = rows[i].doc;
+                    // Create list of demo_place documents which don't
+                    // have nunaliit_geom data.
+                    if (doc	
+                        && doc[m.listName]
+                        && !Object.hasOwnProperty.call(doc,'nunaliit_geom')) {
+                        if (docIds.indexOf(doc._id) < 0) {
+                            docIds.push(doc._id);
+                            docs.push(doc);
+                        }
+                    }
+                }
+
+                dispatchService.send(DH,{
+                    type: 'documentListResults'
+                    ,listType: m.listType
+                    ,listName: m.listName
+                    ,docIds: docIds
+                    ,docs: docs
+                });
+            }
+            ,onError: function(err) {
+                $n2.log('Unable to retrieve document list (' + m.listType + '/' + m.listName + ')',err);
+            }
+        });
+    }
+}
+```
+
+2. Register the custom document list code with the dispatcher inside the window.nunaliit_custom.configuration code.
+```javascript
+window.nunaliit_custom.configuration = function(config, callback) {
+    // Dispatch service
+    if (config.directory.dispatchService) {
+        dispatchService = config.directory.dispatchService;
+
+        dispatchService.register(DH,'documentListQuery',handleDocumentQueryList);
+    }
+    callback();
+};
+```
+
+3. Lastly you need to add the custom document list show service to a module's introduction html text. Notice that the nunaliit-list-type matches the list type defined in the handleDocumentQueryList example above.
+```html
+<div class="n2s_insertDocumentList" nunaliit-list-type="demo_place_docs_without_geoms" nunaliit-list-name="demo_place"></div>
+```
+
 ___
 
 <h1 id="add_jr_slide_show">Add a full width slide show to the atlas:</h1>
