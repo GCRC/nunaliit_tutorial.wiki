@@ -1370,7 +1370,7 @@ function(doc, onTransformedFn, onSkippedFn) {
 }
 ```
 
-<h3 id="data_modification_example_query_other_schema_and_update_doc">Example - Query other schema and update doc:</h3>
+<h3 id="data_modification_example_query_another_schema_and_update_docs">Example - Query another schema and update docs:</h3>
 
 ```javascript
 // Example Data Modification Script which queries all myatlas_species documents
