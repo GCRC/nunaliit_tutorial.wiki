@@ -937,14 +937,14 @@ Steps to add a new projections:
 1. Go to <a href="https://spatialreference.org/">https://spatialreference.org/</a> and search for coordinate system you wish to support in your atlas.
 2. In the search results, click on the EPSG code link for the coordate system you want to add.
 3. On the coordinate system's page you should see a link for the 'Proj4js format' (if available). 
-4. Click on the 'Proj4js format' link and copy the cotents of the proj4js definition. e.g. `Proj4js.defs["EPSG:32661"]="+proj=stere +lat_0=90 +lat_ts=90 +lon_0=0 +k=0.994 +x_0=2000000 +y_0=2000000 +ellps=WGS84 +datum=WGS84 +units=m +no_defs";`
+4. Click on the 'Proj4js format' link and copy the cotents of the proj4js definition. e.g. `Proj4js.defs["EPSG:4269"] = "+proj=longlat +ellps=GRS80 +datum=NAD83 +no_defs";`
 5. Open up htdoc/nunaliit_custom.js (see example below):
 ```javascript
 ;(function($,$n2){
 
 if( typeof(window.nunaliit_custom) === 'undefined' ) window.nunaliit_custom = {};
 
-Proj4js.defs["EPSG:32661"]="+proj=stere +lat_0=90 +lat_ts=90 +lon_0=0 +k=0.994 +x_0=2000000 +y_0=2000000 +ellps=WGS84 +datum=WGS84 +units=m +no_defs";
+Proj4js.defs["EPSG:4269"] = "+proj=longlat +ellps=GRS80 +datum=NAD83 +no_defs";
 ``` 
 6. Lastly in your module, reference the EPSG code as the coordinate system you wish to use.
 ```
@@ -952,9 +952,9 @@ Proj4js.defs["EPSG:32661"]="+proj=stere +lat_0=90 +lat_ts=90 +lon_0=0 +k=0.994 +
 ...
 	,"map":{
 		"coordinates": {
-			"initialBounds": [650000,-200000,1350000,220000]
+			"initialBounds": [-75.72,45.41,-75.67,45.43]
 			,"autoInitialBounds": false
-			,"srsName":"EPSG:32661"
+			,"srsName":"EPSG:4269"
 		}
 	...
 	}
