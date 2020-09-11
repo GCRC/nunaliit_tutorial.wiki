@@ -17,6 +17,7 @@
 </ul></li>
 <li><a href="#atlases">Atlases</a><br/><ul>
 <li><a href="#add_language">Add a language</a><br/></li>
+<li><a href="#custom_projections">Add a custom projection</a><br/></li>
 <li><a href="#load_custom_scripts">Load custom scripts</a><br/></li>
 </ul></li>
 <li><a href="#navigation_bar">Navigation Bar</a><br/><ul>
