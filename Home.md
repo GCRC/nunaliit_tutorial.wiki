@@ -1506,7 +1506,7 @@ Steps to create a custom document list:
 
 ```javascript
 function handleDocumentQueryList(m) {
-    \\ Handle custom document list show service 'demo_place_docs_without_geoms'
+    // Handle custom document list show service 'demo_place_docs_without_geoms'
     if (m.listType === 'demo_place_docs_without_geoms') {
         var docs = [];
         var docIds = [];
