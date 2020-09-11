@@ -1484,7 +1484,7 @@ Nunaliit’s show service provides the functionality to convert/update HTML cont
 
 To use a show service you need to associate a HTML element with a show service class (see available classes in wiki document linked above), provide the required Nunaliit attribute(s) to the element used by the specified show service, and in some cases you make need to manunally invoke the show service on that element. 
 
-<h2>A simple show service example:</h2>
+<h2 id="show_service_media_view">Show Service Example - Media View</h2>
 The following example describes the process of inserting an existing media document into a module’s side panel. This is a simple example but demonstrates how show service classes are used, and how to add required attributes to a HTML element. 
 
 <h3>Steps to insert a view of a media document using the show service:</h3>
@@ -1496,6 +1496,7 @@ The following example describes the process of inserting an existing media docum
 ```
 3. Open/refresh the module page you’ve changed in a browser, and you should see a thumbnail of the media document you searched for in Step 1 which you can now click on to open the document. Note: In some cases (for example if the HTML content is being added with JavaScript), you will need to manually invoke the show service to update the element which is described in the wiki linked above using the show service function fixElementAndChildren.
 
+<h2 id="show_service_document_list">Show Service Example - Custom Document List</h2>
 ___
 
 <h1 id="add_jr_slide_show">Add a full width slide show to the atlas:</h1>
