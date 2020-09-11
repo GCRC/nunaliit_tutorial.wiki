@@ -929,7 +929,7 @@ Example:
 })(jQuery,nunaliit2);
 ```
 
-<h2 id="custom_projections">Add custom projects:</h2>
+<h2 id="custom_projections">Add a custom projects:</h2>
 
 By default Nunaliit provides the spatial reference systems EPSG:4326 and EPSG: 900913, but additional srs can be added to Nunaliit, by including the proj4js definition to nunaliit_custom to allow transformations from one projection to another.
 
