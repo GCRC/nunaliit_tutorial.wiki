@@ -37,7 +37,7 @@
 </ul></li>
 <li><a href="#nunaliit_show_service">Working with the Nunaliit Show Service</a><ul>
 <li><a href="#show_service_media_view">Example - Media View</li>
-<li><a href="#show_service_document_list">Example - Document List</li>
+<li><a href="#show_service_document_list">Example - Custom Document List</li>
 </ul></li>
 <li><a href="#add_jr_slide_show">Add a full width slide show</a></li>
 <li><a href="#extending_nunaliit">Extending Nunaliit Codebase</a><ul>
