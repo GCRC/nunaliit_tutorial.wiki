@@ -4,7 +4,7 @@
 <p>If you’re currently a Linux user and have Ubuntu installed on your desktop or server environment and don't want to install a Virtual Machine, you can skip <strong>steps 1</strong> and <strong>2</strong> and start on <strong>step 3</strong>. Note: Nunaliit officially supports being run on Ubuntu, but can also work on other distributions.</p>
 
 <h2>Step 1 - Download Linux distribution: </h2>
-<p>Before you can install a new Linux OS as a virtual machine, you will need to download a copy of the OS. For this exercise we will download the popular distribution Ubuntu, <a href="https://releases.ubuntu.com/18.04.5/">version 18.04 LTS</a>. Note: If you're familiar with Linux, you may want to download the server version of Ubuntu instead of the desktop version, if you have no need for a graphical user interface for your virtual machine.</p>
+<p>Before you can install a new Linux OS as a virtual machine, you will need to download a copy of the OS. For this exercise we must download the popular distribution Ubuntu, <a href="https://releases.ubuntu.com/18.04.5/">version 18.04 LTS</a>.  Ubuntu version 20.04 is not currently supproted. Note: If you're familiar with Linux, you may want to download the server version of Ubuntu instead of the desktop version, if you have no need for a graphical user interface for your virtual machine.</p>
 <p>When downloading the distribution, make sure it’s in an iso file format, and is supported by your hardware (note: if the 64 bit OS is not possible in VirtualBox, then you will likely need to use the 32 bit version of Ubuntu).</p>
 
 <h2>Step 2 - Creating a virtual machine with VirtualBox:</h2>
