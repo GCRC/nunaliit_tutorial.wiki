@@ -92,7 +92,7 @@ With a copy of Ubuntu downloaded, you will now create a virtual machine using th
 
 <h2>Step 3 - Installing Nunaliit prerequisites:</h2>
 
-<p>Now that Ubuntu is installed on your virtual machine and you have logged in with your Ubuntu username and password. Open the program called terminal (you can find it by clicking the window’s key or clover leaf key and type terminal into the search window). To see the latest updated pre-requisite documentation please consult the <a href="https://github.com/GCRC/nunaliit/wiki/Prerequisite-install-on-Ubuntu-18.04-LTS">nunaliit wiki documentaiton</a>.</p>
+<p>Now that Ubuntu is installed on your virtual machine and you have logged in with your Ubuntu username and password. Open the program called terminal (you can find it by clicking the window’s key or clover leaf key and type terminal into the search window). If you have deviated from this tutorial (for example, using a different virtualization technology like Windows Subsystem for Linux (WSL)) or to see the latest updated pre-requisite documentation please consult the <a href="https://github.com/GCRC/nunaliit/wiki/Prerequisite-install-on-Ubuntu-18.04-LTS">nunaliit wiki documentaiton</a>.</p>
 
 <h3>Step 3.1 - Get the latest updates and upgrade software:</h3>
 
@@ -106,7 +106,7 @@ With a copy of Ubuntu downloaded, you will now create a virtual machine using th
 <code>sudo apt install -y openjdk-8-jre-headless</code>
 
 <h3>Step 3.3 - Install Couchdb:</h3>
-<p>Paste each of the following commands into the terminal in the order they are presented below.</p>
+<p>Paste each of the following commands into the terminal in the order they are presented below. Note that we want to use CouchDB 2 for Nunaliit, not the latest version 3 which is not (yet) supported. So we explicitly specify it and then have the package manager hold it at that version so it isn't inadvertently upgraded.</p>
 
 ```
 sudo apt update
