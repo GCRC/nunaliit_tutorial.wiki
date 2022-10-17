@@ -16,7 +16,7 @@ With a copy of Ubuntu downloaded, you will now create a virtual machine using th
 <h3>Step 2.2 - Create a new virtual machine:</h3>
 <p>Once successfully installed, run VirtualBox and click the <strong>New</strong> button.</p>
 
-[[https://github.com/boikle/nunaliit_tutorial/blob/master/media/virtualboxscreenshot.png]]
+[[https://github.com/GCRC/nunaliit_tutorial/blob/master/media/virtualboxscreenshot.png]]
 
 <h3>Step 2.3 - Create a new virtual machine:</h3>
 <p>Provide the name of the virtual machine, the VM folder, and select the correct type and version. In our case it will be;</p>
@@ -40,52 +40,52 @@ With a copy of Ubuntu downloaded, you will now create a virtual machine using th
 
 <p>Finally you will need to create a virtual hard disk now by selecting ‘Create a virtual hard disk now’ and click <strong>Create</strong>.</p>
 
-[[https://github.com/boikle/nunaliit_tutorial/blob/master/media/createvirtualmachine.png]]
+[[https://github.com/GCRC/nunaliit_tutorial/blob/master/media/createvirtualmachine.png]]
 
 <h3>Step 2.4 - Create Virtual Hard Disk:</h3>
 <p>Define the location to save the virtual hard disk image (typically within the VirtualBox VMs directory defined in the previous step).</p>
 <p>Select the amount of hard drive space to allocate (10.00 GB is the default). If you can provide additional space this is recommended.</p>
 <p> Next select the hard disk file type: 'VDI VirtualBox disk image', and click the 'Dynamically allocated' Storage on physical hard disk option, and lastly click <strong>Next</strong>.</p>
 
-[[https://github.com/boikle/nunaliit_tutorial/blob/master/media/createvirtualharddisk.png]]
+[[https://github.com/GCRC/nunaliit_tutorial/blob/master/media/createvirtualharddisk.png]]
 
 <h3>Step 2.5 - Run the virtual machine:</h3>
 <p>Select the virtual machine you wish to run (if you only have one, it will automatically be selected). Under the Storage section click '<strong>[Optical Drive] Empty'</strong>, select the option '<strong>Choose disk image ...</strong>' and then select the Ubuntu iso file you downloaded in <strong>Step 1</strong>. Lastly click the <strong>Start</strong> button. Note: If you see an error message stating, ‘FATAL: No bootable medium found! System halted.’ This likely means you need to select the iso file you downloaded in <strong>Step 1</strong> to be booted.</p>
 
-[[https://github.com/boikle/nunaliit_tutorial/blob/master/media/runcreatedvm.png]]
+[[https://github.com/GCRC/nunaliit_tutorial/blob/master/media/runcreatedvm.png]]
 
 <h3>Step 2.6 - Installing Ubuntu on the virtual machine:</h3>
 <p>After a couple minutes, an Ubuntu install window should pop up. Next, click the <strong>Install Ubuntu</strong> button.</p>
 
-[[https://github.com/boikle/nunaliit_tutorial/blob/master/media/installubuntu.png]]
+[[https://github.com/GCRC/nunaliit_tutorial/blob/master/media/installubuntu.png]]
 
 <p>Define the keyboard layout, and click the <strong>Continue</strong> button.</p>
 
-[[https://github.com/boikle/nunaliit_tutorial/blob/master/media/definekeyboardlayout.png]]
+[[https://github.com/GCRC/nunaliit_tutorial/blob/master/media/definekeyboardlayout.png]]
 
 <p>Check both the 'Normal installation' box and 'Download updates while installing Ubuntu' box on the Updates and other software screen and click the<strong> Continue</strong> button</p>
 
-[[https://github.com/boikle/nunaliit_tutorial/blob/master/media/preparingtoinstallubuntu.png]]
+[[https://github.com/GCRC/nunaliit_tutorial/blob/master/media/preparingtoinstallubuntu.png]]
 
 <p>Select the option<strong> Erase disk and install Ubuntu</strong>, and then click the <strong>Install Now</strong> button.</p>
 
-[[https://github.com/boikle/nunaliit_tutorial/blob/master/media/installationtype.png]]
+[[https://github.com/GCRC/nunaliit_tutorial/blob/master/media/installationtype.png]]
 
 <p>You will then be asked to confirm you want to write these changes to disks, and you will need to click <strong>Continue</strong>.</p>
 
-[[https://github.com/boikle/nunaliit_tutorial/blob/master/media/writechangestodisk.png]]
+[[https://github.com/GCRC/nunaliit_tutorial/blob/master/media/writechangestodisk.png]]
 
 <p>Define where you are in the world (this will set your timezone/clock on the desktop) and then click <strong>Continue</strong>.</p>
 
-[[https://github.com/boikle/nunaliit_tutorial/blob/master/media/whereareyou.png]]
+[[https://github.com/GCRC/nunaliit_tutorial/blob/master/media/whereareyou.png]]
 
 <p>Provide your user information for your user account in Ubuntu, and then click <strong>Continue</strong>. Make sure to remember your username and password (you will need these to log into the system after your installation and for downloading/installing new software).</p>
 
-[[https://github.com/boikle/nunaliit_tutorial/blob/master/media/whoareyou.png]]
+[[https://github.com/GCRC/nunaliit_tutorial/blob/master/media/whoareyou.png]]
 
 <p>When the installation is complete it will prompt you to restart your virtual machine. Click <strong>Restart Now.</strong></p>
 
-[[https://github.com/boikle/nunaliit_tutorial/blob/master/media/restartnow.png]]
+[[https://github.com/GCRC/nunaliit_tutorial/blob/master/media/restartnow.png]]
 
 <p>Note: If the machine doesn’t restart automatically go to <strong>machine -> reset</strong>, or you can try closing the window and selecting the option '<strong>power off machine</strong>' if the virtual machine is unable to restart and then run it again.</p>
 <p>Your virtual machine should now be up and running.</p>
@@ -160,7 +160,7 @@ sudo apt install -y couchdb=2.3.1~bionic
 </li>
 </ul>
 
-[[https://github.com/boikle/nunaliit_tutorial/blob/master/media/createanewatlas_config.png]]
+[[https://github.com/GCRC/nunaliit_tutorial/blob/master/media/createanewatlas_config.png]]
 
 <h2>Step 7 – Update and Run a Nunaliit Atlas:</h2>
 
@@ -170,7 +170,7 @@ sudo apt install -y couchdb=2.3.1~bionic
 <code>../nunaliit_2.2.9-SNAPSHOT_2019-09-30_44670e5/bin/nunaliit run</code>
 <p>To see your atlas up and running go to the URL <code>http://127.0.0.1:8080</code> (Note: replace the port 8080 with the port you provided in the initial create procedure if it’s different).</p>
 
-[[https://github.com/boikle/nunaliit_tutorial/blob/master/media/newnunaliitatlas.png]]
+[[https://github.com/GCRC/nunaliit_tutorial/blob/master/media/newnunaliitatlas.png]]
 
 <h2>Step 8 – Stop a running atlas:</h2>
 <p>To stop the running atlas, type <code>CTRL+C</code> in the terminal</p>
@@ -256,7 +256,7 @@ docs/<br/>
 
 In order to aid the understanding of what each of these files control in an atlas, the atlas screenshot shown below, describes which documents control which aspects of an atlas’s design.
 
-[[https://github.com/boikle/nunaliit_tutorial/blob/master/media/labelled_atlas_window1.png]]
+[[https://github.com/GCRC/nunaliit_tutorial/blob/master/media/labelled_atlas_window1.png]]
 
 <b>The Htdocs Directory:</b>
 
@@ -305,7 +305,7 @@ By default each atlas provides a demo document schema, a demo comment schema and
 
 Typically when designing a schema, an atlas builder should first consider what data will be collected, and how to segment it into it’s core components. For example, an atlas which focuses on financial institutions, may contain data on banks, bank staff, bank clients, and transactions. This data can be simplified into three schemas: bank, person, and transaction. Notice that both bank staff and bank clients are merged into a single person schema, since their data will likely contain similar information. See below for an example of the fields needed for these three schemas.
 
-[[https://github.com/boikle/nunaliit_tutorial/blob/master/media/schemadesign.png]]
+[[https://github.com/GCRC/nunaliit_tutorial/blob/master/media/schemadesign.png]]
 
 <h3>Add a schema to the atlas:</h3>
 
@@ -313,7 +313,7 @@ To add a new schema to the atlas, you will need to run the command ‘nunaliit a
 <pre> e.g. ../nunaliit2-couch-sdk-2.2.6/bin/nunaliit add-schema --id bank</pre>
 This command will create a new schema, which is added to the atlas’ docs folder with the name ‘schema.groupname_schemaid’. Within the new schema’s directory, you will see the required files which define the structure of a schema. Initially these files contain the basic structure of the schema, and will need to be updated to represent the schema design mentioned above.
 
-[[https://github.com/boikle/nunaliit_tutorial/blob/master/media/schemadircontents.png]]
+[[https://github.com/GCRC/nunaliit_tutorial/blob/master/media/schemadircontents.png]]
 
 schema.testatlas_bank/<br/>
 ├── brief.txt<br/>
@@ -467,7 +467,7 @@ The update-schema tool updates each of the files in the schema directory with th
 <pre> e.g. ../nunaliit2-couch-sdk-2.2.6/bin/nunaliit update</pre>
 Following the update of the atlas, you should now be able to use these schemas in your atlas. See a screenshot of the schema form view below.
 
-[[https://github.com/boikle/nunaliit_tutorial/blob/master/media/screenshotofschemadisplay.png]]
+[[https://github.com/GCRC/nunaliit_tutorial/blob/master/media/screenshotofschemadisplay.png]]
 
 <h3>Customizing your schema:</h3>
 
@@ -714,7 +714,7 @@ atlas/<br/>
 
 ```customService.setOption('displayFormat','tiled');```
 
-[[https://github.com/boikle/nunaliit_tutorial/blob/master/media/tiled_display.jpg]]
+[[https://github.com/GCRC/nunaliit_tutorial/blob/master/media/tiled_display.jpg]]
 
 ___
 
@@ -1080,7 +1080,7 @@ As previously mentioned the nunaliit_navigation.json file provides the structure
 }
 ```
 
-[[https://github.com/boikle/nunaliit_tutorial/blob/master/media/navbarsketch1.png]]
+[[https://github.com/GCRC/nunaliit_tutorial/blob/master/media/navbarsketch1.png]]
 
 <h3>How to add new links to the navigation document:</h3>
 Links in the navigation bar are represented by an object placed in an items array, which results in a list of hyperlinks in an atlas’ navigation.
@@ -1124,7 +1124,7 @@ ___
 
 <b>Description:</b> One of the simplest ways to give your atlas a custom look is by replacing the atlas title text with your own atlas logo. This tutorial provides instructions on this task, producing similar results as shown in the comparison example below.
 
-[[https://github.com/boikle/nunaliit_tutorial/blob/master/media/text_vs_image_title.png]]
+[[https://github.com/GCRC/nunaliit_tutorial/blob/master/media/text_vs_image_title.png]]
 
 <h3>Step 1:</h3>
 Start by copying the replacement title image file to the atlas htdocs directory. For this example I’ve created an images directory containing a file called logo.png, which is 200px in width and 50px in height.
@@ -1187,7 +1187,7 @@ To create a spatial document, the easiest method is through a map module. See th
 2. Click the "Add or Edit a Map Feature" button in the top right corner of the map module.
 3. Five button should appear on the map window, which will allow you to pan the map (hand icon), make points (pencil icon), lines (line icon), polygons (polygon icon), or use a gazeteer service (Na icon) to create a spatial document. Note: if making a line or polygon, you need to double click on the map to complete the geometry.
 
-[[https://github.com/boikle/nunaliit_tutorial/blob/master/media/geometry_edit_tools.jpg]]
+[[https://github.com/GCRC/nunaliit_tutorial/blob/master/media/geometry_edit_tools.jpg]]
 
 4. Click on either the point, line, polygon, or gazeteer button, and create a point, line, or polygon on the map.
 5. Once you've made the spatial feature on the map, you should now see an empty document form on the right side which can be populated with information. Note: The form which appears is the first schema defined in the module's edit.json file in the newDocumentSchemaNames property.
@@ -1272,13 +1272,13 @@ The nunaliit_import_profile.json file contains a number of items which need to b
 </ol>
 <b>Importing Data with the Import Tool: </b>To import data you will need to visit the <b>Nunaliit tools page</b> (/tools/index.html) and then click on the <b>import tool</b> link. If the import profile was created successfully, you should see the option for your import profile available in the drop down list. If your new import profile is not showing up after your atlas was updated, you may need to review the profile and ensure no errors exist.
 
-[[https://github.com/boikle/nunaliit_tutorial/blob/master/media/import_tool.png]]
+[[https://github.com/GCRC/nunaliit_tutorial/blob/master/media/import_tool.png]]
 
 Select the import profile you created from the drop down list and then copy and paste your JSON or GeoJSON data into the input text box (as shown above). Once successfully pasted, the data will need to be verified by clicking the Verify button.
 
 Assuming no errors existed in the data-set, a series of new proposed documents or changes to existing documents will be listed below, which you can automatically process by clicking the “Proceed” button or by addressing each document individually. Note: make sure you’re logged in before you proceed with creating/making changes to existing documents with the import tool.
 
-[[https://github.com/boikle/nunaliit_tutorial/blob/master/media/import_verification.png]]
+[[https://github.com/GCRC/nunaliit_tutorial/blob/master/media/import_verification.png]]
 
 <h2 id="tools_for_converting_data">Tools for converting data into JSON or GeoJSON format:</h2>
 Although data-sets can be imported into Nunaliit, your data may be in a different format than JSON or GeoJSON. For example you may have collected your data in a spread sheet or are working with different spatial data format in a GIS. Although there are numerous ways to convert your existing data-sets into JSON or GeoJSON formats, here are two free software packages which can help with data conversion.
