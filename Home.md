@@ -105,24 +105,24 @@ With a copy of Ubuntu downloaded, you will now create a virtual machine using th
 <h3>Step 3.2 - Install Java on your system:</h3>
 <code>sudo apt install -y openjdk-8-jre-headless</code>
 
-<h3>Step 3.3 - Install Couchdb (as root):</h3>
-<p>If you're not root, type <code>sudo bash</code> into the terminal. Next each of the following commands into the terminal in the order they are presented below.</p>
+<h3>Step 3.3 - Install Couchdb:</h3>
+<p>Paste each of the following commands into the terminal in the order they are presented below.</p>
 
 ```
-apt update
-apt install apt-transport-https curl gnupg
-curl https://couchdb.apache.org/repo/keys.asc | /usr/bin/gpg --dearmor | /usr/bin/tee /usr/share/keyrings/couchdb-archive-keyring.gpg >/dev/null 2>&1
+sudo apt update
+sudo apt install apt-transport-https curl gnupg
+curl https://couchdb.apache.org/repo/keys.asc | /usr/bin/gpg --dearmor | sudo /usr/bin/tee /usr/share/keyrings/couchdb-archive-keyring.gpg >/dev/null 2>&1
 echo "deb [signed-by=/usr/share/keyrings/couchdb-archive-keyring.gpg] https://apache.jfrog.io/artifactory/couchdb-deb/ bionic main" | sudo tee /etc/apt/sources.list.d/couchdb.list >/dev/null
-apt update
-apt install -y couchdb=2.3.1~bionic
+sudo apt update
+sudo apt install -y couchdb=2.3.1~bionic
 ```
 
 <p> During the installation of couchdb you will be prompted for a few configurations. Select 'standalone', a bind address of '0.0.0.0', and lastly supply an admin password for couchdb (make sure to remember this password, since you will need it when you create Nunaliit atlases).
 
-<code>apt-mark hold couchdb</code><br/>
+<code>sudo apt-mark hold couchdb</code><br/>
 
 <p>Lastly you will need to restart couchdb by typing the following command into the terminal</p>
-<code>systemctl restart couchdb</code>
+<code>sudo systemctl restart couchdb</code>
 
 <h3>Step 3.4 - Install ImageMagick:</h3>
 
