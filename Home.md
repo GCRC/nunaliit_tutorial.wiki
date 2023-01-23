@@ -178,7 +178,7 @@ sudo apt install -y couchdb=2.3.1~bionic
 ___
 
 <h1 id="atlas_directory_structure">Nunaliit Atlas Directory Structure</h1>
-This overview provides details on the structure of a Nunaliit atlas, with a focus on the files which are most relevant to a new user. For additional information on the atlas directory structure, please consult the <a href="https://github.com/GCRC/nunaliit/wiki/Atlas-Builder-Documentation#directory_structure" target="_blank">nunaliit atlas builder wiki page.</a>
+This overview provides details on the structure of a Nunaliit atlas, with a focus on the files which are most relevant to a new user. For additional information on the atlas directory structure, please consult the <a href="https://github.com/GCRC/nunaliit/wiki/Nunaliit-Documentation-for-Atlas-Builders#directory_structure" target="_blank">nunaliit atlas builder wiki page.</a>
 
 <b>Tree view of basic atlas:</b>
 atlas/<br/>
@@ -331,7 +331,7 @@ schema.testatlas_bank/<br/>
 ├── nunaliit_type.txt<br/>
 └── relatedSchemas.json<br/>
 
-Updating the schema’s design can be performed by defining the structure of the schema in the definition.json file. Instructions on how to create definition.json files, including a complete list of field options, can be found on the <a href="https://github.com/GCRC/nunaliit/wiki/Atlas-Builder-Documentation#schema-definition" target="_blank" rel="noopener">atlas builder wiki pages</a>.
+Updating the schema’s design can be performed by defining the structure of the schema in the definition.json file. Instructions on how to create definition.json files, including a complete list of field options, can be found on the <a href="https://github.com/GCRC/nunaliit/wiki/Nunaliit-Documentation-for-Atlas-Builders#schema-definition" target="_blank" rel="noopener">atlas builder wiki pages</a>.
 
 Using the schema designs shown above, I’ve included three examples of the definition files for the bank, person and transaction schemas.
 
@@ -1266,7 +1266,7 @@ The nunaliit_import_profile.json file contains a number of items which need to b
 	<li><b>label</b>: the label field defines the name of the import profile shown by the drop down list in the Import tool window.</li>
 	<li><b>type</b>: defines the type of data being imported (either json or geojson).</li>
 	<li><b>options</b>: since the data being imported can be re-imported and the previous imported documents can be updated with changes (re-synchronized), you will need an idAttribute to compare changes between imports. In the example provided above, this field was given the value “id” but this could be any field in the data-set which has unique values. Note: if you’re data doesn’t contain a unique id field, you may need to add an id column to your table data and populated it with unique values prior to converting it to either JSON or GeoJSON format.</li>
-	<li><b>operations</b>: the operations field allows the user to define how the data should be imported. Available options include; CopyAll, CopyAllAndFixNames, assign, reference, and importReference. For greater detail on each, please consult the documentation (<a href="https://github.com/GCRC/nunaliit/wiki/Atlas-Builder-Documentation#importing_data_profile">https://github.com/GCRC/nunaliit/wiki/Atlas-Builder-Documentation#importing_data_profile</a>)</li>
+	<li><b>operations</b>: the operations field allows the user to define how the data should be imported. Available options include; CopyAll, CopyAllAndFixNames, assign, reference, and importReference. For greater detail on each, please consult the documentation (<a href="https://github.com/GCRC/nunaliit/wiki/Nunaliit-Documentation-for-Atlas-Builders#importing_data_profile">https://github.com/GCRC/nunaliit/wiki/Nunaliit-Documentation-for-Atlas-Builders#importing_data_profile</a>)</li>
 	<li><b>schemaName</b>: the schema name is simply the name of the schema you want used when creating each of these documents. Note: make sure to spell the schema name correctly or the import profile will not be shown as a valid choice in the import tool window.</li>
 	<li><b>layerName</b>: the layer name field is an optional field, but can be used to associate a layer to each of the documents being imported.</li>
 </ol>
